@@ -4955,6 +4955,141 @@ footer p,
   border: 0 !important;
 }
 </style>
+<style id="rn-platform-cards-layout">
+/* ===== Optimized platform card layout ===== */
+#platforms {
+  padding: 48px 16px !important;
+}
+#platforms .container,
+#platforms > div {
+  max-width: 1100px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+/* Uniform responsive grid for all platform cards */
+#platforms {
+  /* section itself */
+}
+#platforms [style*="grid-template"],
+#platforms .rn-platforms-grid,
+#platforms > div > div[style*="display:grid"],
+#platforms > div > div[style*="display: grid"] {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+  gap: 16px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+}
+/* Every platform article/card */
+#platforms article {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 20px 18px !important;
+  border-radius: 14px !important;
+  background: rgba(15, 39, 68, 0.92) !important;
+  border: 1px solid rgba(0, 180, 216, 0.28) !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+}
+#platforms article > p:first-child {
+  margin: 0 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #5eead4 !important;
+  -webkit-text-fill-color: #5eead4 !important;
+}
+#platforms article h3 {
+  margin: 0 !important;
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#platforms article p {
+  margin: 0 !important;
+  line-height: 1.5 !important;
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+  font-size: 0.9rem !important;
+  flex: 0 1 auto !important;
+}
+/* Subtitle under h3 (short tagline) */
+#platforms article h3 + p {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+}
+#platforms article ul {
+  margin: 0 !important;
+  padding-left: 1.1rem !important;
+  flex: 1 1 auto !important;
+}
+#platforms article li {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+  font-size: 0.86rem !important;
+  line-height: 1.55 !important;
+  margin-bottom: 4px !important;
+}
+/* CTA pin to bottom of card */
+#platforms article > a[href] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-top: auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 11px 14px !important;
+  border-radius: 10px !important;
+  background: #00B4D8 !important;
+  color: #06101c !important;
+  -webkit-text-fill-color: #06101c !important;
+  font-weight: 800 !important;
+  font-size: 0.9rem !important;
+  text-decoration: none !important;
+  text-align: center !important;
+  border: none !important;
+}
+#platforms article > a[href]:hover {
+  filter: brightness(1.08);
+}
+/* URL caption under CTA */
+#platforms article > p:last-of-type {
+  font-size: 0.72rem !important;
+  color: #64748b !important;
+  -webkit-text-fill-color: #64748b !important;
+  margin-top: 2px !important;
+  flex: 0 0 auto !important;
+}
+/* Games: slightly softer border so tools vs games read differently */
+#platforms article#kano-run,
+#platforms article#kano-keke,
+#platforms article#calloria,
+#platforms article[id*="kano"],
+#platforms article[id*="calloria"] {
+  border-color: rgba(148, 163, 184, 0.35) !important;
+}
+@media (max-width: 640px) {
+  #platforms article {
+    padding: 16px 14px !important;
+  }
+  #platforms [style*="grid-template"],
+  #platforms .rn-platforms-grid,
+  #platforms > div > div[style*="display:grid"],
+  #platforms > div > div[style*="display: grid"] {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+}
+</style>
+
 </head>
 
 <body class="rn-ux-page">
