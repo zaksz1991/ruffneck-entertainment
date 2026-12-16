@@ -8715,5 +8715,376 @@ a:not(.btn):not(.btn-primary):not(.nav-cta):not(.filter-btn) {
 })();
 </script>
 
+<!-- On-site AI FAQ — scoped answers only (no invented prices) -->
+<style id="rn-ai-faq-css">
+#rnFaqFab {
+  position: fixed;
+  right: 16px;
+  bottom: 88px;
+  z-index: 10060;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #0A66C2;
+  color: #fff !important;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 8px 28px rgba(11,30,58,0.35);
+  cursor: pointer;
+}
+#rnFaqFab:hover { filter: brightness(1.06); }
+#rnFaqPanel {
+  position: fixed;
+  right: 16px;
+  bottom: 148px;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(70vh, 520px);
+  z-index: 10061;
+  display: none;
+  flex-direction: column;
+  background: #0B1E3A;
+  border: 1px solid rgba(0,180,216,0.35);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.45);
+  overflow: hidden;
+}
+#rnFaqPanel.open { display: flex !important; }
+#rnFaqHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #071526;
+  border-bottom: 1px solid rgba(0,180,216,0.25);
+}
+#rnFaqHead strong { color: #fff; font-size: 15px; }
+#rnFaqHead span { display: block; color: #94a3b8; font-size: 11px; font-weight: 600; margin-top: 2px; }
+#rnFaqClose {
+  border: none; background: transparent; color: #e2e8f0; font-size: 22px;
+  line-height: 1; cursor: pointer; padding: 4px 8px;
+}
+#rnFaqBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rn-faq-msg {
+  max-width: 95%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.rn-faq-msg.bot {
+  align-self: flex-start;
+  background: rgba(255,255,255,0.08);
+  color: #e2e8f0;
+  border: 1px solid rgba(148,163,184,0.25);
+}
+.rn-faq-msg.bot a { color: #5eead4; font-weight: 700; }
+.rn-faq-msg.user {
+  align-self: flex-end;
+  background: #0A66C2;
+  color: #fff;
+}
+#rnFaqChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+#rnFaqChips button {
+  border: 1px solid rgba(0,180,216,0.4);
+  background: rgba(0,180,216,0.1);
+  color: #5eead4;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+#rnFaqForm {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid rgba(0,180,216,0.2);
+  background: #071526;
+}
+#rnFaqInput {
+  flex: 1;
+  border: 1px solid rgba(148,163,184,0.35);
+  border-radius: 10px;
+  background: #0B1E3A;
+  color: #fff;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+#rnFaqSend {
+  border: none;
+  border-radius: 10px;
+  background: #00B4D8;
+  color: #06101c;
+  font-weight: 800;
+  padding: 0 14px;
+  cursor: pointer;
+}
+@media (max-width: 480px) {
+  #rnFaqFab { bottom: 76px; right: 12px; font-size: 13px; padding: 10px 14px; }
+  #rnFaqPanel { bottom: 130px; right: 12px; }
+}
+</style>
+
+<button type="button" id="rnFaqFab" aria-controls="rnFaqPanel" aria-expanded="false">Ask RuffNeck</button>
+<div id="rnFaqPanel" role="dialog" aria-label="RuffNeck FAQ assistant" aria-modal="false">
+  <div id="rnFaqHead">
+    <div>
+      <strong>RuffNeck FAQ</strong>
+      <span>RAG retrieval from site knowledge · no invented prices</span>
+
+    </div>
+    <button type="button" id="rnFaqClose" aria-label="Close FAQ">×</button>
+  </div>
+  <div id="rnFaqBody"></div>
+  <div id="rnFaqChips"></div>
+  <form id="rnFaqForm" autocomplete="off">
+    <input id="rnFaqInput" type="text" placeholder="e.g. free course, store, WhatsApp…" maxlength="120" aria-label="Ask a question"/>
+    <button type="submit" id="rnFaqSend">Ask</button>
+  </form>
+</div>
+
+<script id="rn-ai-faq-js">
+(function(){
+  var fab = document.getElementById('rnFaqFab');
+  var panel = document.getElementById('rnFaqPanel');
+  var closeBtn = document.getElementById('rnFaqClose');
+  var body = document.getElementById('rnFaqBody');
+  var chips = document.getElementById('rnFaqChips');
+  var form = document.getElementById('rnFaqForm');
+  var input = document.getElementById('rnFaqInput');
+  if(!fab || !panel || !body) return;
+
+  var SUGGEST = [
+    'Free guide',
+    'Free course + certificate',
+    'Digital store',
+    'What platforms do you have?',
+    'Book a call',
+    'WhatsApp contact',
+    'Pricing policy'
+  ];
+
+  /**
+   * RAG-lite knowledge base: each doc is a retrievable chunk from the live site.
+   * Answers are composed ONLY from top-scoring chunks (no free-form invention).
+   * Optional LLM step can be added later via window.RN_RAG_ENDPOINT if you deploy an API.
+   */
+  var CORPUS = [
+    {
+      id: 'brand',
+      title: 'About RuffNeck',
+      text: 'RuffNeck Entertainment helps Nigerian SMEs get clients, skills, and systems with practical AI. CAC registration 3770977. SMEDAN certified. Est. 2022. Based in Kano, Nigeria. Remote delivery across Nigeria, Africa, and beyond.',
+      links: [{href:'#about', label:'About'}, {href:'#founder', label:'Founder'}]
+    },
+    {
+      id: 'guide',
+      title: 'Free AI prompts guide',
+      text: 'Free download: 20 AI prompts for Nigerian businesses. Instant PDF path on the homepage free guide section. No payment required for the free guide.',
+      links: [{href:'#free-guide', label:'Free guide'}]
+    },
+    {
+      id: 'learn',
+      title: 'RuffNeck Learn',
+      text: 'RuffNeck Learn is the LMS platform. Free course with free certificate on completion. Practical AI and digital skills for Nigerian professionals. URL: https://ruffneck-lms.vercel.app',
+      links: [{href:'https://ruffneck-lms.vercel.app', label:'Open Learn', external:true}, {href:'#platforms', label:'Platforms'}]
+    },
+    {
+      id: 'store',
+      title: 'Digital store',
+      text: 'Digital store sells guides and templates. Pay in Nigerian naira via Flutterwave. Instant digital delivery. WhatsApp support if needed. Store path: /store. Product prices appear on the store pages only.',
+      links: [{href:'/store', label:'Browse store'}]
+    },
+    {
+      id: 'pricing',
+      title: 'Pricing policy',
+      text: 'Published package options are on the Pricing section of this website. Store product prices are on /store. Custom project fees are not quoted by this assistant. For scoped work book a free discovery call or message WhatsApp.',
+      links: [{href:'#pricing', label:'Pricing'}, {href:'/store', label:'Store'}, {href:'https://calendly.com/hassanzakariyabiz/30min', label:'Book call', external:true}]
+    },
+    {
+      id: 'platforms-tools',
+      title: 'Business tool platforms',
+      text: 'Business tools: RuffNeck Learn (course + certificate), Prospector (leads) https://ruffneck-prospector.vercel.app, Exchange (B2B marketplace) https://ruffneck-exchange.vercel.app, Connect (community) https://ruffneck-connect.vercel.app, Social Hub (social ops) https://ruffneck-social-hub.vercel.app, Digital Store /store.',
+      links: [{href:'#platforms', label:'All platforms'}]
+    },
+    {
+      id: 'platforms-games',
+      title: 'Games',
+      text: 'Games by RuffNeck: Kano Run (3D keke game) https://kano-run.vercel.app, Kano Keke (driver life sim) https://kano-keke.vercel.app, Calloria (call centre sim) https://calloria.vercel.app.',
+      links: [{href:'#platforms', label:'Platforms'}]
+    },
+    {
+      id: 'services',
+      title: 'Services',
+      text: 'Services include AI solutions and training, AI content and creative, digital marketing, website development, design and branding, virtual assistance, customer support, operations and logistics, data management, computer and IT support, Microsoft Office and Excel, career and professional services, business consultation.',
+      links: [{href:'#services', label:'Services'}]
+    },
+    {
+      id: 'contact',
+      title: 'Contact',
+      text: 'Email ruffneckhassan@gmail.com. WhatsApp +234 803 380 7856. Book a free discovery call on Calendly. Contact section on this website.',
+      links: [
+        {href:'https://wa.me/2348033807856', label:'WhatsApp', external:true},
+        {href:'https://calendly.com/hassanzakariyabiz/30min', label:'Book call', external:true},
+        {href:'#contact', label:'Contact'}
+      ]
+    },
+    {
+      id: 'founder',
+      title: 'Founder',
+      text: 'Hassan Zakariya is Founder and CEO of RuffNeck Entertainment. Experience includes First Bank of Nigeria Plc call centre (First Contact Clients Services Group, October 2026 to present), GAO Tek AI technical content internship (March to July 2026), and Ilera Agro Processing weighbridge and logistics roles (2022 to 2026). Education: B.Tech Management and Information Technology ATBU (Second Class Upper 4.19 CGPA).',
+      links: [{href:'#founder', label:'Meet the Founder'}]
+    },
+    {
+      id: 'path',
+      title: 'How to start',
+      text: 'Recommended path: free guide or free Learn course first, then digital store products in naira, then platforms for leads or community, then book a discovery call for done-with-you support.',
+      links: [{href:'#path', label:'Full path'}, {href:'#free-guide', label:'Free guide'}]
+    }
+  ];
+
+  function tokenize(s){
+    return (s || '').toLowerCase()
+      .replace(/[^a-z0-9\s+]/g, ' ')
+      .split(/\s+/)
+      .filter(function(w){ return w.length > 1; });
+  }
+
+  // Retrieve top chunks (lexical RAG retrieval)
+  function retrieve(query, k){
+    k = k || 3;
+    var qTokens = tokenize(query);
+    if (!qTokens.length) return [];
+    var scored = CORPUS.map(function(doc){
+      var hay = (doc.title + ' ' + doc.text).toLowerCase();
+      var score = 0;
+      qTokens.forEach(function(w){
+        if (hay.indexOf(w) >= 0) score += 2;
+        if (doc.title.toLowerCase().indexOf(w) >= 0) score += 3;
+        // light phrase boost
+        if (query.toLowerCase().indexOf(w) >= 0 && hay.indexOf(w) >= 0) score += 0.5;
+      });
+      // multi-word phrase in doc
+      if (query.length > 4 && hay.indexOf(query.toLowerCase()) >= 0) score += 5;
+      return { doc: doc, score: score };
+    }).filter(function(x){ return x.score > 0; });
+    scored.sort(function(a,b){ return b.score - a.score; });
+    return scored.slice(0, k);
+  }
+
+  function linkHtml(links){
+    if (!links || !links.length) return '';
+    return '<div style="margin-top:8px;">' + links.map(function(L){
+      var ext = L.external ? ' target="_blank" rel="noopener"' : '';
+      return '<a href="'+L.href+'"'+ext+'>'+L.label+' →</a>';
+    }).join(' · ') + '</div>';
+  }
+
+  function compose(hits, query){
+    if (!hits.length){
+      return 'No matching content in the site knowledge base. Try: free guide, free course, store, platforms, services, WhatsApp, book a call, or pricing. For a custom quote use <a href="https://calendly.com/hassanzakariyabiz/30min" target="_blank" rel="noopener">book a call</a> or <a href="https://wa.me/2348033807856" target="_blank" rel="noopener">WhatsApp</a> — this assistant does not invent prices.';
+    }
+    // Pricing safety: always reinforce no invented fees when query is commercial
+    var q = (query || '').toLowerCase();
+    var priceAsk = /price|pricing|cost|how much|fee|rate|naira|₦/.test(q);
+    var parts = hits.map(function(h, i){
+      return '<div style="margin-bottom:8px;"><strong style="color:#5eead4;">' + (i+1) + '. ' + h.doc.title + '</strong><br/>' +
+        h.doc.text + linkHtml(h.doc.links) + '</div>';
+    });
+    var out = '<div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">Retrieved from site knowledge base</div>' + parts.join('');
+    if (priceAsk){
+      out += '<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.25);color:#fde68a;font-size:12px;">Pricing note: only published store/pricing page amounts apply. Custom fees need a human call — not this chat.</div>';
+    }
+    return out;
+  }
+
+  function answer(q){
+    var hits = retrieve(q, 3);
+    // Optional remote RAG endpoint (server does embed + LLM with your keys)
+    if (window.RN_RAG_ENDPOINT && hits.length){
+      // Fire-and-forget enhancement path; UI still shows local compose immediately
+      try {
+        fetch(window.RN_RAG_ENDPOINT, {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({
+            query: q,
+            contexts: hits.map(function(h){ return {id:h.doc.id, title:h.doc.title, text:h.doc.text, score:h.score}; })
+          })
+        }).catch(function(){});
+      } catch(e){}
+    }
+    return compose(hits, q);
+  }
+
+  function addMsg(text, who){
+    var d = document.createElement('div');
+    d.className = 'rn-faq-msg ' + who;
+    d.innerHTML = text;
+    body.appendChild(d);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function open(){
+    panel.classList.add('open');
+    fab.setAttribute('aria-expanded', 'true');
+    if (!body.dataset.ready){
+      addMsg('Ask anything about RuffNeck. I <strong>retrieve</strong> answers from this site’s knowledge base (RAG-style), then show only matched facts — no invented prices.', 'bot');
+      body.dataset.ready = '1';
+    }
+    input && input.focus();
+  }
+  function close(){
+    panel.classList.remove('open');
+    fab.setAttribute('aria-expanded', 'false');
+  }
+
+  SUGGEST.forEach(function(label){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', function(){
+      addMsg(label, 'user');
+      addMsg(answer(label), 'bot');
+    });
+    chips.appendChild(b);
+  });
+
+  fab.addEventListener('click', function(){
+    if (panel.classList.contains('open')) close();
+    else open();
+  });
+  closeBtn && closeBtn.addEventListener('click', close);
+  form && form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var q = (input.value || '').trim();
+    if (!q) return;
+    addMsg(q.replace(/</g, '&lt;'), 'user');
+    addMsg(answer(q), 'bot');
+    input.value = '';
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && panel.classList.contains('open')) close();
+  });
+})();
+</script>
+
+
 </body>
 </html>
+
