@@ -1,0 +1,39 @@
+RuffNeck RAG — deploy so it actually works
+==========================================
+
+WHY IT FAILED BEFORE
+1. The FAQ/RAG code lived only in the local index.html — live site
+   https://ruffneck-entertainment.vercel.app had NO Ask RuffNeck button
+   (search found zero matches). You must deploy the new index.html.
+2. True LLM RAG needs a server function + optional API key.
+   Client-only keyword match is not full LLM RAG.
+
+WHAT TO DEPLOY
+A) index.html  (Ask RuffNeck button + client RAG + /api/rag fetch)
+B) api/rag.js  (Vercel serverless: retrieve always; LLM if key set)
+
+FOLDER ON GITHUB / VERCEL (same project as the website)
+  /
+  ├── index.html          ← replace with the fixed file
+  └── api/
+      └── rag.js          ← add this file
+
+After push, test:
+  https://ruffneck-entertainment.vercel.app/api/rag?q=free%20course
+  Should return JSON: { ok: true, answer: "...", sources: [...], mode: "..." }
+
+OPTIONAL LLM (natural sentences)
+Vercel → Project → Settings → Environment Variables:
+  GROQ_API_KEY = (free at console.groq.com)   ← recommended
+  OR
+  OPENAI_API_KEY = sk-...
+
+Redeploy after adding the key.
+Modes:
+  local-retrieve  = retrieval only (works with no keys)
+  rag-groq        = retrieval + Groq LLM rewrite
+  rag-openai      = retrieval + OpenAI rewrite
+
+WITHOUT A KEY
+The assistant still works: it retrieves chunks and shows them.
+It will NOT invent prices either way.
