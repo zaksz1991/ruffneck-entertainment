@@ -5733,44 +5733,112 @@ button,a,.btn{touch-action:manipulation}
 
 
 <!-- EXCHANGE REQUEST — free brief → notify RuffNeck -->
-<section class="section" id="exchange-request" style="background:#071526;padding:56px 16px;">
+<style id="rn-exchange-form-css">
+#exchange-request {
+  background: #071526 !important;
+  padding: 56px 16px !important;
+}
+#exchange-request .section-label {
+  color: #5eead4 !important;
+  -webkit-text-fill-color: #5eead4 !important;
+}
+#exchange-request .section-title,
+#exchange-request h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#exchange-request .rn-ex-lead {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+  font-size: 0.95rem !important;
+  line-height: 1.55 !important;
+}
+#exchange-request label {
+  color: #e2e8f0 !important;
+  -webkit-text-fill-color: #e2e8f0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  display: block !important;
+}
+#exchange-request input,
+#exchange-request select,
+#exchange-request textarea {
+  display: block !important;
+  width: 100% !important;
+  margin-top: 6px !important;
+  box-sizing: border-box !important;
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(148,163,184,0.45) !important;
+  background: #0B1E3A !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 15px !important;
+  font-family: inherit !important;
+}
+#exchange-request input::placeholder,
+#exchange-request textarea::placeholder {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  opacity: 1 !important;
+}
+#exchange-request select option {
+  background: #0B1E3A !important;
+  color: #ffffff !important;
+}
+#exchange-request .rn-ex-note {
+  color: #94a3b8 !important;
+  -webkit-text-fill-color: #94a3b8 !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+#exchange-request .rn-ex-note a {
+  color: #5eead4 !important;
+  -webkit-text-fill-color: #5eead4 !important;
+  font-weight: 700 !important;
+}
+#exchange-request #rnExchangeStatus {
+  color: #5eead4 !important;
+  -webkit-text-fill-color: #5eead4 !important;
+}
+#exchange-request #rnExchangeSubmit {
+  background: #00B4D8 !important;
+  color: #06101c !important;
+  -webkit-text-fill-color: #06101c !important;
+  font-weight: 800 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 14px 18px !important;
+  cursor: pointer !important;
+  font-size: 15px !important;
+}
+</style>
+<section class="section" id="exchange-request">
   <div class="container" style="max-width:640px;margin:0 auto;">
     <div class="fade-up" style="text-align:center;margin-bottom:28px;">
-      <div class="section-label" style="color:#5eead4;">RuffNeck Exchange · Free</div>
-      <h2 class="section-title" style="color:#fff;">Submit a sourcing request</h2>
-      <p style="color:#94a3b8;font-size:0.95rem;line-height:1.55;margin:0;">
+      <div class="section-label">RuffNeck Exchange · Free</div>
+      <h2 class="section-title">Submit a sourcing request</h2>
+      <p class="rn-ex-lead" style="margin:0;">
         Describe what you need to buy or source. Free to submit — no purchase commitment.
         We review the brief and follow up on WhatsApp or email.
       </p>
     </div>
     <form id="rnExchangeForm" style="
-      background:rgba(15,39,68,0.95);border:1px solid rgba(0,180,216,0.3);
+      background:rgba(15,39,68,0.98);border:1px solid rgba(0,180,216,0.35);
       border-radius:16px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;
     ">
       <input type="hidden" name="_subject" value="RuffNeck Exchange — new sourcing request"/>
-      <label style="color:#94a3b8;font-size:12px;font-weight:700;">Your name *
-        <input required name="name" type="text" autocomplete="name" style="
-          display:block;width:100%;margin-top:6px;box-sizing:border-box;padding:12px 14px;
-          border-radius:10px;border:1px solid rgba(148,163,184,0.35);background:#0B1E3A;color:#fff;font-size:15px;
-        "/>
+      <label>Your name *
+        <input required name="name" type="text" autocomplete="name"/>
       </label>
-      <label style="color:#94a3b8;font-size:12px;font-weight:700;">Email *
-        <input required name="email" type="email" autocomplete="email" style="
-          display:block;width:100%;margin-top:6px;box-sizing:border-box;padding:12px 14px;
-          border-radius:10px;border:1px solid rgba(148,163,184,0.35);background:#0B1E3A;color:#fff;font-size:15px;
-        "/>
+      <label>Email *
+        <input required name="email" type="email" autocomplete="email"/>
       </label>
-      <label style="color:#94a3b8;font-size:12px;font-weight:700;">WhatsApp / phone
-        <input name="phone" type="tel" autocomplete="tel" style="
-          display:block;width:100%;margin-top:6px;box-sizing:border-box;padding:12px 14px;
-          border-radius:10px;border:1px solid rgba(148,163,184,0.35);background:#0B1E3A;color:#fff;font-size:15px;
-        "/>
+      <label>WhatsApp / phone
+        <input name="phone" type="tel" autocomplete="tel"/>
       </label>
-      <label style="color:#94a3b8;font-size:12px;font-weight:700;">Category
-        <select name="category" style="
-          display:block;width:100%;margin-top:6px;box-sizing:border-box;padding:12px 14px;
-          border-radius:10px;border:1px solid rgba(148,163,184,0.35);background:#0B1E3A;color:#fff;font-size:15px;
-        ">
+      <label>Category
+        <select name="category">
           <option value="Products">Products / goods</option>
           <option value="Services">Services / expertise</option>
           <option value="Equipment">Equipment / machinery</option>
@@ -5778,25 +5846,19 @@ button,a,.btn{touch-action:manipulation}
           <option value="Other">Other</option>
         </select>
       </label>
-      <label style="color:#94a3b8;font-size:12px;font-weight:700;">What do you need? (brief) *
-        <textarea required name="brief" rows="5" placeholder="e.g. Need 50 units of… / Looking for a supplier of… / Budget range…" style="
-          display:block;width:100%;margin-top:6px;box-sizing:border-box;padding:12px 14px;
-          border-radius:10px;border:1px solid rgba(148,163,184,0.35);background:#0B1E3A;color:#fff;font-size:15px;
-          resize:vertical;min-height:120px;font-family:inherit;
-        "></textarea>
+      <label>What do you need? (brief) *
+        <textarea required name="brief" rows="5" placeholder="e.g. Need 50 units of… / Looking for a supplier of… / Budget range…"></textarea>
       </label>
-      <p id="rnExchangeStatus" style="margin:0;font-size:13px;color:#5eead4;display:none;"></p>
-      <button type="submit" id="rnExchangeSubmit" style="
-        margin-top:4px;border:none;border-radius:12px;padding:14px 18px;cursor:pointer;
-        background:#00B4D8;color:#06101c;font-weight:800;font-size:15px;
-      ">Submit free request</button>
-      <p style="margin:0;font-size:12px;color:#64748b;line-height:1.45;">
+      <p id="rnExchangeStatus" style="margin:0;font-size:13px;display:none;"></p>
+      <button type="submit" id="rnExchangeSubmit">Submit free request</button>
+      <p class="rn-ex-note" style="margin:0;">
         Submitting opens a WhatsApp message to RuffNeck with your brief (so we are notified immediately).
-        You can also explore <a href="https://ruffneck-exchange.vercel.app" target="_blank" rel="noopener" style="color:#5eead4;">Exchange</a>.
+        You can also explore <a href="https://ruffneck-exchange.vercel.app" target="_blank" rel="noopener">Exchange</a>.
       </p>
     </form>
   </div>
 </section>
+
 <script>
 (function(){
   var form = document.getElementById('rnExchangeForm');
