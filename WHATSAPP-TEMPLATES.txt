@@ -1,0 +1,87 @@
+RuffNeck — WhatsApp Business quick replies
+==========================================
+Save these as Quick Replies / Message templates in WhatsApp Business.
+Replace [Name] when you send.
+
+--- 1. FREE GUIDE ---
+Title: Free guide
+
+Hi [Name] 👋
+
+Thanks for interest in the free AI prompts guide.
+
+Get it here on the site:
+https://ruffneck-entertainment.vercel.app/#free-guide
+
+It is free — no payment required. After you download, reply if you want the free course next (certificate included).
+
+— RuffNeck Entertainment
+
+--- 2. FREE COURSE ---
+Title: Free course
+
+Hi [Name] 👋
+
+RuffNeck Learn has a free course with a free certificate on completion.
+
+Start here:
+https://ruffneck-lms.vercel.app
+
+Practical AI and digital skills for work in Nigeria. Message me when you enrol if you need help.
+
+— RuffNeck Entertainment
+
+--- 3. STORE / PRODUCT ---
+Title: Store product
+
+Hi [Name] 👋
+
+Our digital products are on the store (prices in ₦, Flutterwave checkout, digital delivery after payment):
+
+https://ruffneck-entertainment.vercel.app/store
+
+Tell me which guide or template you need and I will point you to the right product. If you already paid and did not receive the file, send your payment reference and email — we will resolve it.
+
+— RuffNeck Entertainment
+
+--- 4. BOOK A CALL ---
+Title: Book call
+
+Hi [Name] 👋
+
+You can book a free 30-minute discovery call here:
+
+https://calendly.com/hassanzakariyabiz/30min
+
+Before the call, a short note on what you need (clients, skills, systems, or a product) helps us prepare.
+
+— RuffNeck Entertainment
+
+--- 5. AFTER EXCHANGE REQUEST ---
+Title: Exchange request received
+
+Hi [Name] 👋
+
+We received your RuffNeck Exchange sourcing request. Our team will review the brief and follow up on this chat or email.
+
+Meanwhile you can browse Exchange:
+https://ruffneck-exchange.vercel.app
+
+— RuffNeck Entertainment
+
+--- 6. GENERAL GREETING ---
+Title: Welcome
+
+Hi [Name] 👋
+
+Welcome to RuffNeck Entertainment (CAC 3770977 · Kano).
+
+Quick links:
+• Free guide → https://ruffneck-entertainment.vercel.app/#free-guide
+• Free course → https://ruffneck-lms.vercel.app
+• Store → https://ruffneck-entertainment.vercel.app/store
+• Book a call → https://calendly.com/hassanzakariyabiz/30min
+
+What do you need help with today?
+
+— RuffNeck Entertainment

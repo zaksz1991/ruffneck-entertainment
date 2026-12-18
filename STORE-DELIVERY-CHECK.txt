@@ -1,0 +1,23 @@
+Store delivery check — one test purchase
+========================================
+
+Goal: Confirm a real customer can pay and receive the file.
+
+1. Pick the cheapest digital product (e.g. ₦2,000 CV template pack).
+2. Open https://ruffneck-entertainment.vercel.app/store
+3. Complete Flutterwave checkout with YOUR card or test method.
+4. Immediately after success, note:
+   - Redirect / success page message
+   - Email inbox (payment + product delivery)
+   - Download link or attachment
+5. If no file within 15 minutes:
+   - Check Flutterwave dashboard → Transactions (status Successful?)
+   - Check product fulfilment settings (email, auto-download, manual)
+   - Send yourself the file via WhatsApp using template "Store product"
+
+Pass criteria
+- Payment shows Successful in Flutterwave
+- Buyer receives product (email link, download page, or WhatsApp file)
+- Support path is clear if delivery fails
+
+Document the result (date, product name, what worked / what failed).

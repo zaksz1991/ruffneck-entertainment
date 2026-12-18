@@ -8885,29 +8885,67 @@ a:not(.btn):not(.btn-primary):not(.nav-cta):not(.filter-btn) {
 <script id="rn-conversion-events">
 (function(){
   function fire(name, detail){
+    detail = detail || {};
     try {
-      if (window.dataLayer) window.dataLayer.push({event: name, ...(detail||{})});
-      if (typeof gtag === 'function') gtag('event', name, detail||{});
-      window.dispatchEvent(new CustomEvent('rn:'+name, {detail: detail||{}}));
-    } catch(e){}
+      if (window.dataLayer) window.dataLayer.push(Object.assign({event: name}, detail));
+      if (typeof gtag === 'function') {
+        gtag('event', name, Object.assign({
+          event_category: 'engagement',
+          event_label: detail.href || detail.label || name
+        }, detail));
+      }
+      window.dispatchEvent(new CustomEvent('rn:' + name, {detail: detail}));
+      // Lightweight local log for debugging (last 40 clicks)
+      try {
+        var key = 'rn_click_log';
+        var log = JSON.parse(localStorage.getItem(key) || '[]');
+        log.unshift({t: Date.now(), e: name, href: detail.href || '', label: detail.label || ''});
+        localStorage.setItem(key, JSON.stringify(log.slice(0, 40)));
+      } catch (err) {}
+    } catch (e) {}
   }
+
   document.addEventListener('click', function(e){
-    var a = e.target && e.target.closest ? e.target.closest('[data-rn-event], a[href*="calendly"], a[href*="wa.me"], a[href="/store"], a[href="#platforms"], a[href="#free-guide"], a[href="#path"]') : null;
-    if(!a) return;
-    var name = a.getAttribute('data-rn-event');
-    if(!name){
-      var h = a.getAttribute('href')||'';
-      if(h.indexOf('calendly')>=0) name='book_call';
-      else if(h.indexOf('wa.me')>=0) name='whatsapp';
-      else if(h.indexOf('/store')>=0) name='store';
-      else if(h.indexOf('#platforms')>=0) name='platforms';
-      else if(h.indexOf('#free-guide')>=0) name='free_guide';
-      else if(h.indexOf('#path')>=0) name='path';
+    var el = e.target && e.target.closest
+      ? e.target.closest('[data-rn-event], a[href], button#rnFaqFab, button#rnExchangeSubmit')
+      : null;
+    if (!el) return;
+
+    var name = el.getAttribute('data-rn-event');
+    var h = (el.getAttribute('href') || '').toLowerCase();
+    var id = el.id || '';
+    var text = (el.textContent || '').trim().slice(0, 80);
+
+    if (!name) {
+      if (id === 'rnFaqFab') name = 'ask_ruffneck';
+      else if (id === 'rnExchangeSubmit') name = 'exchange_request_submit';
+      else if (h.indexOf('calendly') >= 0) name = 'book_call';
+      else if (h.indexOf('wa.me') >= 0 || h.indexOf('whatsapp') >= 0) name = 'whatsapp';
+      else if (h.indexOf('/store') >= 0) name = 'store';
+      else if (h.indexOf('#platforms') >= 0) name = 'platforms';
+      else if (h.indexOf('#free-guide') >= 0) name = 'free_guide';
+      else if (h.indexOf('#path') >= 0) name = 'path';
+      else if (h.indexOf('#services') >= 0) name = 'services';
+      else if (h.indexOf('#exchange-request') >= 0) name = 'exchange_request';
+      else if (h.indexOf('#founder') >= 0) name = 'founder';
+      else if (h.indexOf('#contact') >= 0) name = 'contact';
+      else if (h.indexOf('#pricing') >= 0) name = 'pricing';
+      else if (h.indexOf('/blog') >= 0) name = 'blog';
+      else if (h.indexOf('ruffneck-lms') >= 0) name = 'platform_learn';
+      else if (h.indexOf('ruffneck-prospector') >= 0) name = 'platform_prospector';
+      else if (h.indexOf('ruffneck-exchange') >= 0) name = 'platform_exchange';
+      else if (h.indexOf('ruffneck-connect') >= 0) name = 'platform_connect';
+      else if (h.indexOf('ruffneck-social-hub') >= 0) name = 'platform_social_hub';
+      else if (h.indexOf('kano-run') >= 0) name = 'game_kano_run';
+      else if (h.indexOf('kano-keke') >= 0) name = 'game_kano_keke';
+      else if (h.indexOf('calloria') >= 0) name = 'game_calloria';
     }
-    if(name) fire(name, {href: a.getAttribute('href')});
+
+    if (name) fire(name, {href: el.getAttribute('href') || '', label: text, id: id});
   }, true);
 })();
 </script>
+
 
 <!-- On-site AI FAQ — scoped answers only (no invented prices) -->
 <style id="rn-ai-faq-css">
