@@ -8911,6 +8911,21 @@ a:not(.btn):not(.btn-primary):not(.nav-cta):not(.filter-btn) {
 
 <!-- On-site AI FAQ — scoped answers only (no invented prices) -->
 <style id="rn-ai-faq-css">
+#rnFaqBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482990;
+  background: rgba(7, 21, 38, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+#rnFaqBackdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
 #rnFaqFab {
   position: fixed;
   right: 16px;
@@ -8919,7 +8934,6 @@ a:not(.btn):not(.btn-primary):not(.nav-cta):not(.filter-btn) {
   visibility: visible !important;
   opacity: 1 !important;
   pointer-events: auto !important;
-
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -8932,24 +8946,44 @@ a:not(.btn):not(.btn-primary):not(.nav-cta):not(.filter-btn) {
   font-size: 14px;
   box-shadow: 0 8px 28px rgba(11,30,58,0.35);
   cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
-#rnFaqFab:hover { filter: brightness(1.06); }
+#rnFaqFab:hover { filter: brightness(1.06); transform: translateY(-1px); }
+#rnFaqFab.open {
+  background: #123050;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+#rnFaqFab .rn-faq-fab-label-close { display: none; }
+#rnFaqFab.open .rn-faq-fab-label-open { display: none; }
+#rnFaqFab.open .rn-faq-fab-label-close { display: inline; }
 #rnFaqPanel {
   position: fixed;
   right: 16px;
   bottom: 148px;
   width: min(380px, calc(100vw - 24px));
   max-height: min(70vh, 520px);
-  z-index: 10061;
-  display: none;
+  z-index: 2147483001;
+  display: flex !important;
   flex-direction: column;
   background: #0B1E3A;
   border: 1px solid rgba(0,180,216,0.35);
   border-radius: 16px;
   box-shadow: 0 16px 48px rgba(0,0,0,0.45);
   overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.96);
+  transform-origin: bottom right;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
 }
-#rnFaqPanel.open { display: flex !important; }
+#rnFaqPanel.open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) scale(1) !important;
+}
+
 #rnFaqHead {
   display: flex;
   align-items: center;
@@ -9039,8 +9073,13 @@ a:not(.btn):not(.btn-primary):not(.nav-cta):not(.filter-btn) {
 }
 </style>
 
-<button type="button" id="rnFaqFab" aria-controls="rnFaqPanel" aria-expanded="false">Ask RuffNeck</button>
-<div id="rnFaqPanel" role="dialog" aria-label="RuffNeck FAQ assistant" aria-modal="false">
+<div id="rnFaqBackdrop" aria-hidden="true"></div>
+<button type="button" id="rnFaqFab" aria-controls="rnFaqPanel" aria-expanded="false">
+  <span class="rn-faq-fab-label-open">Ask RuffNeck</span>
+  <span class="rn-faq-fab-label-close">Close</span>
+</button>
+<div id="rnFaqPanel" role="dialog" aria-label="RuffNeck FAQ assistant" aria-modal="true">
+
   <div id="rnFaqHead">
     <div>
       <strong>RuffNeck FAQ</strong>
@@ -9061,12 +9100,14 @@ a:not(.btn):not(.btn-primary):not(.nav-cta):not(.filter-btn) {
 (function(){
   var fab = document.getElementById('rnFaqFab');
   var panel = document.getElementById('rnFaqPanel');
+  var backdrop = document.getElementById('rnFaqBackdrop');
   var closeBtn = document.getElementById('rnFaqClose');
   var body = document.getElementById('rnFaqBody');
   var chips = document.getElementById('rnFaqChips');
   var form = document.getElementById('rnFaqForm');
   var input = document.getElementById('rnFaqInput');
   if(!fab || !panel || !body) return;
+
 
   var SUGGEST = [
     'Free guide',
@@ -9284,18 +9325,32 @@ a:not(.btn):not(.btn-primary):not(.nav-cta):not(.filter-btn) {
     });
   }
 
+  function isOpen(){
+    return panel.classList.contains('open');
+  }
   function open(){
     panel.classList.add('open');
+    fab.classList.add('open');
+    if (backdrop) {
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+    }
     fab.setAttribute('aria-expanded', 'true');
     if (!body.dataset.ready){
-      addMsg('Ask about RuffNeck. Answers are <strong>retrieved</strong> from the site knowledge base (RAG). If the API is live, an optional LLM rewrites only from those facts. <strong>No invented prices.</strong>', 'bot');
+      addMsg('Ask about RuffNeck. Answers are <strong>retrieved</strong> from the site knowledge base (RAG). Optional LLM rewrites only from those facts. <strong>No invented prices.</strong>', 'bot');
       body.dataset.ready = '1';
     }
-    input && input.focus();
+    setTimeout(function(){ if (input) input.focus(); }, 240);
   }
   function close(){
     panel.classList.remove('open');
+    fab.classList.remove('open');
+    if (backdrop) {
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
     fab.setAttribute('aria-expanded', 'false');
+    try { fab.focus(); } catch(e){}
   }
 
   SUGGEST.forEach(function(label){
@@ -9306,11 +9361,18 @@ a:not(.btn):not(.btn-primary):not(.nav-cta):not(.filter-btn) {
     chips.appendChild(b);
   });
 
-  fab.addEventListener('click', function(){
-    if (panel.classList.contains('open')) close();
+  fab.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (isOpen()) close();
     else open();
   });
-  closeBtn && closeBtn.addEventListener('click', close);
+  closeBtn && closeBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    close();
+  });
+  if (backdrop) {
+    backdrop.addEventListener('click', close);
+  }
   form && form.addEventListener('submit', function(e){
     e.preventDefault();
     var q = (input.value || '').trim();
@@ -9319,10 +9381,14 @@ a:not(.btn):not(.btn-primary):not(.nav-cta):not(.filter-btn) {
     ask(q);
   });
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && panel.classList.contains('open')) close();
+    if (e.key === 'Escape' && isOpen()) {
+      e.preventDefault();
+      close();
+    }
   });
 })();
 </script>
+
 
 
 
