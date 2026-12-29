@@ -125,7 +125,7 @@
       "name": "Is there a free AI course with a certificate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. RuffNeck Learn offers a free AI course with a free certificate on completion at https://ruffneck-lms.vercel.app. No payment is required to start. It is separate from the free AI prompts PDF guide on the main website."
+        "text": "Yes. RuffNeck Learn offers a free AI course with a free certificate on completion at https://ruffneck-lms.vercel.app/free-course. No payment is required to start. It is separate from the free AI prompts PDF guide on the main website."
       }
     },
     {
@@ -133,7 +133,8 @@
       "name": "What free resources does RuffNeck offer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "RuffNeck offers a free AI prompts guide (20 prompts for Nigerian businesses) on the main site, and a free AI course with free certificate on RuffNeck Learn at https://ruffneck-lms.vercel.app."
+        "text": "RuffNeck offers a free AI prompts guide (20 prompts for Nigerian businesses) on the main site, and a free AI course with free certificate on RuffNeck Learn at https://ruffneck-lms.vercel.app/free-course."
+
       }
     },
 
@@ -5203,6 +5204,35 @@ footer p,
 }
 </style>
 
+
+<style id="rn-a11y-focus-2027">
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #38bdf8 !important;
+  outline-offset: 2px !important;
+}
+.skip-link, a.skip-to-content {
+  position: absolute; left: -9999px; top: 0; z-index: 99999;
+  background: #0ea5e9; color: #fff; padding: 10px 16px; font-weight: 700;
+}
+.skip-link:focus, a.skip-to-content:focus { left: 12px; top: 12px; }
+.service-popup[hidden] { display: none !important; }
+.service-card .service-list { max-height: 0; overflow: hidden; transition: max-height .25s ease; }
+.service-card.is-open .service-list, .service-card.expanded .service-list { max-height: 800px; }
+@media (max-width: 640px) {
+  .btn, .hero-actions a, .rn-hero-sec-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}
+</style>
+
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://ruffneck-entertainment.vercel.app/"},
+{"@type":"ListItem","position":2,"name":"Free AI Guide","item":"https://ruffneck-entertainment.vercel.app/#free-guide"},
+{"@type":"ListItem","position":3,"name":"Services","item":"https://ruffneck-entertainment.vercel.app/#services"},
+{"@type":"ListItem","position":4,"name":"Store","item":"https://ruffneck-entertainment.vercel.app/store"}
+]}
+</script>
+
 </head>
 
 <body class="rn-ux-page">
@@ -5270,7 +5300,8 @@ button,a,.btn{touch-action:manipulation}
           <div class="nav-drop-menu">
             <a href="#platforms">All on this page</a>
             <span class="rn-drop-label">Business tools</span>
-            <a href="https://ruffneck-lms.vercel.app" target="_blank" rel="noopener">Learn — Free course + certificate</a>
+            <a href="https://ruffneck-lms.vercel.app/free-course" target="_blank" rel="noopener">Learn — Free course + certificate</a>
+
             <a href="https://ruffneck-prospector.vercel.app" target="_blank" rel="noopener">Prospector — Leads</a>
             <a href="https://ruffneck-exchange.vercel.app" target="_blank" rel="noopener">Exchange — B2B marketplace</a>
             <a href="https://ruffneck-connect.vercel.app" target="_blank" rel="noopener">Connect — Community</a>
@@ -5310,7 +5341,8 @@ button,a,.btn{touch-action:manipulation}
     <a href="#free-guide">Free Guide</a>
 
     <p class="rn-mobile-label">Business tools</p>
-    <a href="https://ruffneck-lms.vercel.app" target="_blank" rel="noopener">🎓 Learn — Free course + certificate</a>
+    <a href="https://ruffneck-lms.vercel.app/free-course" target="_blank" rel="noopener">🎓 Learn — Free course + certificate</a>
+
     <a href="https://ruffneck-prospector.vercel.app" target="_blank" rel="noopener">🔎 Prospector — Leads</a>
     <a href="https://ruffneck-exchange.vercel.app" target="_blank" rel="noopener">🏢 Exchange — B2B marketplace</a>
     <a href="https://ruffneck-connect.vercel.app" target="_blank" rel="noopener">🤝 Connect — Community</a>
@@ -5349,23 +5381,23 @@ button,a,.btn{touch-action:manipulation}
           RuffNeck Entertainment helps Nigerian SMEs and professionals win clients, build practical AI skills, and run clearer operations. Start free with our AI prompts guide or AI course with certificate — then use the store or book hands-on support. Delivered remotely from Kano across Nigeria, Africa, and beyond.
         </p>
 
-        <div class="hero-actions">
-          <a href="#free-course" class="btn btn-primary" data-rn-event="free_course">Start free AI course + certificate</a>
-          <a href="#free-guide" class="btn btn-outline" data-rn-event="free_guide">Get the free AI prompts guide</a>
+        <div class="rn-buyer-router" aria-label="Choose your next step" style="display:grid;gap:10px;max-width:420px;margin:0 auto 14px;width:100%;">
+          <a href="#free-guide" class="btn btn-primary" data-rn-event="free_guide" style="min-height:48px;justify-content:center;">1 · Get Free 20-Prompt Guide</a>
+          <a href="#quote-router" class="btn btn-outline" data-rn-event="quote_click" style="min-height:48px;justify-content:center;border-color:#38bdf8;color:#e0f2fe;">2 · Request Scoped Quote</a>
+          <a href="https://calendly.com/hassanzakariyabiz/30min" target="_blank" rel="noopener" class="btn btn-outline" data-rn-event="book_call" style="min-height:48px;justify-content:center;">3 · Book 15-Min Call</a>
         </div>
-
-
-                <div class="rn-hero-secondary">
-          <a href="#platforms" class="rn-hero-sec-btn">Explore platforms →</a>
-          <a href="#path" class="rn-hero-sec-btn">See the full path →</a>
+        <p style="margin:0 0 12px;text-align:center;font-size:0.82rem;color:#94a3b8;line-height:1.45;">Free path: guide → <a href="https://ruffneck-lms.vercel.app/free-course" target="_blank" rel="noopener" data-rn-event="free_course" style="color:#5eead4;">free course + certificate</a> → store or call when you need hands-on help.</p>
+        <div class="rn-proof-band" role="list" aria-label="Proof metrics">
+          <span class="rn-proof-item"><strong>CAC 3770977</strong></span>
+          <span class="rn-proof-item">SMEDAN certified</span>
+          <span class="rn-proof-item">5+ years ops</span>
+          <span class="rn-proof-item">Kano SME outcomes</span>
+          <span class="rn-proof-item">Remote · Nigeria → global</span>
         </div>
-
-        <div class="rn-proof-band" role="list">
-          <span class="rn-proof-item"><strong>Trusted</strong></span>
-          <span class="rn-proof-item">CAC 3770977</span>
-          <span class="rn-proof-item">SMEDAN</span>
-          <span class="rn-proof-item">5+ years</span>
-          <span class="rn-proof-item">Kano → Africa</span>
+        <div class="rn-outcome-strip" style="margin-top:14px;display:grid;gap:8px;max-width:520px;margin-left:auto;margin-right:auto;">
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 12px;font-size:0.82rem;color:#e2e8f0;line-height:1.45;"><strong style="color:#5eead4;">Kano ops team:</strong> SOP + Excel reporting cut manual stock checks from daily chaos to a 20-minute weekly routine.</div>
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 12px;font-size:0.82rem;color:#e2e8f0;line-height:1.45;"><strong style="color:#5eead4;">Nigerian freelancers:</strong> ATS CVs + LinkedIn packs that pass recruiter filters and support remote applications.</div>
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 12px;font-size:0.82rem;color:#e2e8f0;line-height:1.45;"><strong style="color:#5eead4;">SME marketing:</strong> Prompt systems + content cadence so owners stop starting from a blank page every week.</div>
         </div>
 
         <div class="hero-meta">
@@ -5478,7 +5510,8 @@ button,a,.btn{touch-action:manipulation}
         <p style="margin:0 0 6px;color:#5eead4;font-size:11px;font-weight:800;letter-spacing:0.06em;">02 · FREE + CERT</p>
         <h3 style="margin:0 0 8px;color:#ffffff !important;font-size:1.05rem;">Learn course</h3>
         <p style="margin:0 0 12px;color:#e2e8f0 !important;font-size:0.9rem;line-height:1.5;">Free course. Free certificate when you finish. No payment to start.</p>
-        <a href="https://ruffneck-lms.vercel.app" target="_blank" rel="noopener" style="color:#5eead4;font-weight:700;text-decoration:none;font-size:0.9rem;">Start free course →</a>
+        <a href="https://ruffneck-lms.vercel.app/free-course" target="_blank" rel="noopener" style="color:#5eead4;font-weight:700;text-decoration:none;font-size:0.9rem;">Start free course →</a>
+
       </div>
       <div style="background:rgba(15,39,68,0.9);border:1px solid rgba(0,180,216,0.25);border-radius:14px;padding:18px 16px;">
         <p style="margin:0 0 6px;color:#5eead4;font-size:11px;font-weight:800;letter-spacing:0.06em;">03 · ₦ STORE</p>
@@ -5532,18 +5565,30 @@ button,a,.btn{touch-action:manipulation}
 
       </div>
       <div class="lead-magnet-form-wrap">
-        <form id="leadMagnetForm" onsubmit="return submitLeadMagnet(event)" novalidate>
-          <label for="lmName">Full Name</label>
-          <input type="text" id="lmName" name="name" placeholder="Your name" autocomplete="name" required/>
+        <form id="leadMagnetForm" onsubmit="return submitLeadMagnet(event)" novalidate data-rn-form="lead_magnet">
+          <input type="hidden" name="utm_source" id="lm_utm_source" value=""/>
+          <input type="hidden" name="utm_medium" id="lm_utm_medium" value=""/>
+          <input type="hidden" name="utm_campaign" id="lm_utm_campaign" value=""/>
+          <input type="hidden" name="landing_page" id="lm_landing_page" value=""/>
           <label for="lmEmail">Email Address</label>
-          <input type="email" id="lmEmail" name="email" placeholder="you@email.com" autocomplete="email" required/>
+          <input type="email" id="lmEmail" name="email" placeholder="you@email.com" autocomplete="email" required style="min-height:48px;"/>
+          <label for="lmGoal">Primary goal (optional)</label>
+          <select id="lmGoal" name="goal" style="min-height:48px;width:100%;border-radius:10px;padding:10px 12px;margin-bottom:8px;">
+            <option value="">Select if you want…</option>
+            <option value="leads">More leads / clients</option>
+            <option value="ai_automation">AI automation for my business</option>
+            <option value="skills_lms">Skills / free course + certificate</option>
+            <option value="sme_owner">I am an SME owner</option>
+            <option value="freelancer">I am a freelancer / job seeker</option>
+            <option value="ops_lead">I lead operations / admin</option>
+          </select>
           <label class="lm-consent-row" for="lmConsent" style="display:flex;align-items:flex-start;gap:10px;margin:12px 0 14px;font-size:13px;line-height:1.45;cursor:pointer;">
             <input type="checkbox" id="lmConsent" name="consent" value="yes" required style="margin-top:3px;min-width:18px;min-height:18px;"/>
             <span>I agree to receive the free AI prompts guide and occasional RuffNeck updates. I can unsubscribe anytime.</span>
           </label>
-          <button type="submit" class="btn btn-primary" id="lmSubmitBtn" style="width:100%;justify-content:center;">Send Me the Free Guide →</button>
+          <button type="submit" class="btn btn-primary" id="lmSubmitBtn" data-rn-event="form_submit" style="width:100%;justify-content:center;min-height:48px;">Get Instant Guide Download →</button>
           <p id="lmMsg" role="status" aria-live="polite" style="display:none;font-size:13px;margin-top:10px;text-align:center;"></p>
-          <p class="lm-privacy" style="color:#475569 !important;-webkit-text-fill-color:#475569 !important;opacity:1 !important;">No spam. Instant PDF download available after submit. Email delivery depends on your inbox.</p>
+          <p class="lm-privacy" style="color:#475569 !important;-webkit-text-fill-color:#475569 !important;opacity:1 !important;">Instant on-page download after submit. Email is optional backup. No spam.</p>
         </form>
       </div>
     </div>
@@ -5555,18 +5600,23 @@ button,a,.btn{touch-action:manipulation}
   <div class="container">
     <div class="lead-magnet-inner" style="grid-template-columns:1fr;">
       <div class="lead-magnet-text" style="max-width:720px;margin:0 auto;text-align:center;">
+        <div style="margin:0 auto 16px;max-width:420px;">
+          <img src="https://ruffneck-entertainment.vercel.app/flyers/building-ecosystem.png" alt="RuffNeck Learn free AI course with free certificate" width="420" height="auto" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;border:1px solid rgba(14,165,233,0.35);box-shadow:0 12px 40px rgba(0,0,0,0.35);"/>
+        </div>
         <div class="lm-badge" style="background:#0ea5e9;color:#fff;">🎓 Free · Certificate included</div>
         <h2 style="color:#fff !important;">Free AI course with free certificate — RuffNeck Learn</h2>
         <p style="color:#cbd5e1 !important;">Self-paced practical AI and digital skills for Nigerian professionals and SMEs on <strong>RuffNeck Learn</strong>. Complete the course and receive a <strong>free certificate</strong> — no payment required to start.</p>
 
+
         <ul class="lm-checklist" style="display:inline-block;text-align:left;color:#e2e8f0 !important;">
-          <li>✅ Free enrolment at ruffneck-lms.vercel.app</li>
+          <li>✅ Free enrolment at ruffneck-lms.vercel.app/free-course</li>
           <li>✅ Free certificate on completion</li>
           <li>✅ Built for real Nigerian workplace use — not theory only</li>
           <li>✅ Path: free guide → free course → ₦ store or discovery call</li>
         </ul>
         <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
-          <a href="https://ruffneck-lms.vercel.app" target="_blank" rel="noopener" class="btn btn-primary" data-rn-event="free_course" style="background:#facc15;color:#0B1E3A;font-weight:800;">Start free course + certificate →</a>
+          <a href="https://ruffneck-lms.vercel.app/free-course" target="_blank" rel="noopener" class="btn btn-primary" data-rn-event="free_course" style="background:#facc15;color:#0B1E3A;font-weight:800;">Start free course + certificate →</a>
+
           <a href="#free-guide" class="btn btn-outline" style="border-color:#38bdf8;color:#67e8f9;">Or get the free prompts guide</a>
         </div>
         <p style="margin-top:14px;font-size:0.85rem;color:#64748b !important;">RuffNeck Learn · LMS by RuffNeck Entertainment · Kano, Nigeria</p>
@@ -5634,7 +5684,7 @@ button,a,.btn{touch-action:manipulation}
       Platforms
     </p>
     <h2 style="margin:0 0 12px; font-size:clamp(1.5rem, 4vw, 2.05rem); line-height:1.25; color:#ffffff !important; font-weight:800;">
-      RuffNeck platforms — skills, clients, community, social ops, culture
+      Business tools &amp; games under one brand
     </h2>
     <p style="margin:0 0 36px; max-width:640px; line-height:1.65; font-size:1.05rem; color:#cbd5e1 !important;">
       Business tools (Learn, Prospector, Exchange, Connect, Social Hub, Store) and games (Kano Run, Kano Keke, Calloria) — one RuffNeck brand.
@@ -5658,7 +5708,7 @@ button,a,.btn{touch-action:manipulation}
           <li style="color:#cbd5e1 !important;">Self-paced courses with progress tracking</li>
           <li style="color:#cbd5e1 !important;">Built for Nigeria’s real workplace needs</li>
         </ul>
-        <a href="https://ruffneck-lms.vercel.app" target="_blank" rel="noopener" style="
+        <a href="https://ruffneck-lms.vercel.app/free-course" target="_blank" rel="noopener" style="
           display:inline-block; margin-top:8px; text-align:center; background:#00B4D8; color:#06101c !important;
           font-weight:800; padding:12px 16px; border-radius:10px; text-decoration:none; font-size:0.92rem;
         ">Open RuffNeck Learn →</a>
@@ -5721,7 +5771,7 @@ button,a,.btn{touch-action:manipulation}
         background:rgba(15,39,68,0.85); border:1px solid rgba(0,180,216,0.28);
         border-radius:16px; padding:24px 22px; display:flex; flex-direction:column; gap:12px;
       ">
-        <p style="margin:0; color:#5eead4 !important; font-weight:800; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;">Social ops</p>
+        <p style="margin:0; color:#5eead4 !important; font-weight:800; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;">05 · Social ops</p>
         <h3 style="margin:0; color:#ffffff !important; font-size:1.2rem; font-weight:800;">RuffNeck Social Hub</h3>
         <p style="margin:0; color:#94a3b8 !important; font-size:0.88rem; font-weight:600;">Your social operations, connected</p>
         <p style="margin:0; color:#e2e8f0 !important; line-height:1.6; font-size:0.95rem; flex:1;">
@@ -5745,7 +5795,7 @@ button,a,.btn{touch-action:manipulation}
         background:rgba(15,39,68,0.85); border:1px solid rgba(0,180,216,0.28);
         border-radius:16px; padding:24px 22px; display:flex; flex-direction:column; gap:12px;
       ">
-        <p style="margin:0; color:#5eead4 !important; font-weight:800; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;">B2B marketplace</p>
+        <p style="margin:0; color:#5eead4 !important; font-weight:800; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;">03 · B2B marketplace</p>
         <h3 style="margin:0; color:#ffffff !important; font-size:1.2rem; font-weight:800;">RuffNeck Exchange</h3>
         <p style="margin:0; color:#94a3b8 !important; font-size:0.88rem; font-weight:600;">Products, services &amp; opportunities</p>
         <p style="margin:0; color:#e2e8f0 !important; line-height:1.6; font-size:0.95rem; flex:1;">
@@ -5775,8 +5825,8 @@ button,a,.btn{touch-action:manipulation}
         background:rgba(15,39,68,0.85); border:1px solid rgba(251,191,36,0.35);
         border-radius:16px; padding:24px 22px; display:flex; flex-direction:column; gap:12px;
       ">
-        <p style="margin:0; color:#fbbf24 !important; font-weight:800; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;">05 · Game</p>
-        <h3 style="margin:0; color:#ffffff !important; font-size:1.2rem; font-weight:800;">Kano Run</h3>
+        <p style="margin:0; color:#fbbf24 !important; font-weight:800; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;">06 · Games · <span style="color:#fbbf24;">Beta</span></p>
+        <h3 style="margin:0; color:#ffffff !important; font-size:1.2rem; font-weight:800;">Kano Run <span style="font-size:0.7rem;vertical-align:middle;background:#92400e;color:#fef3c7;padding:2px 8px;border-radius:999px;font-weight:700;">Beta / may load slowly</span></h3>
         <p style="margin:0; color:#94a3b8 !important; font-size:0.88rem; font-weight:600;">Play Kano — then share your score</p>
         <p style="margin:0; color:#e2e8f0 !important; line-height:1.6; font-size:0.95rem; flex:1;">
           Drive a keke napep through Kano streets: pick up passengers, drop them for fare, dodge traffic, and chase high scores.
@@ -5996,7 +6046,7 @@ button,a,.btn{touch-action:manipulation}
       <p id="rnExchangeStatus" style="margin:0;font-size:13px;display:none;"></p>
       <button type="submit" id="rnExchangeSubmit">Submit free request</button>
       <p class="rn-ex-note" style="margin:0;">
-        Submitting opens a WhatsApp message to RuffNeck with your brief (so we are notified immediately).
+        Submitting opens WhatsApp with your brief so we are notified immediately. Prefer email? Copy the brief and send to ruffneckhassan@gmail.com. Validation: name, need, and contact are required.
         You can also explore <a href="https://ruffneck-exchange.vercel.app" target="_blank" rel="noopener">Exchange</a>.
       </p>
     </form>
@@ -6102,7 +6152,7 @@ button,a,.btn{touch-action:manipulation}
 </div>
 
 
-      <p class="section-sub">Adopt practical AI, improve operations, and grow digitally. Filter a category, then open a card for deliverables, tools, and what you can request next.</p>
+      <p class="section-sub">Adopt practical AI, improve operations, and grow digitally. Filter by category, expand a card for deliverables. <strong style="color:#e2e8f0;">Starting from / scoped quote</strong> — open any card, then Book a call or WhatsApp with the service name pre-filled in mind. Most packages start from ₦15,000–₦80,000 depending on scope.</p>
     </div>
     <div class="services-tabs fade-up" style="margin-top:36px;">
       <button type="button" class="tab-btn active" data-filter="all">All Services</button>
@@ -6961,21 +7011,55 @@ button,a,.btn{touch-action:manipulation}
     </div>
 </section>
 
+
+<!-- SCOPED QUOTE ROUTER — zero friction brief -->
+<section id="quote-router" class="section" style="padding:48px 20px;background:#071628;border-top:1px solid rgba(14,165,233,0.25);">
+  <div class="container" style="max-width:720px;margin:0 auto;">
+    <div class="section-label" style="color:#5eead4;">Request a scoped quote</div>
+    <h2 style="color:#fff !important;margin:0 0 8px;font-size:clamp(1.35rem,3.5vw,1.85rem);">Tell us what you need — get a brief to WhatsApp or email</h2>
+    <p style="color:#cbd5e1;margin:0 0 20px;line-height:1.55;">No forms that die in inbox limbo. Pick a service band, add a one-line need, and open WhatsApp with a prefilled brief. Or copy and email <strong style="color:#e2e8f0;">ruffneckhassan@gmail.com</strong>.</p>
+    <form id="rnQuoteForm" onsubmit="return rnSubmitQuote(event)" style="display:grid;gap:12px;">
+      <label for="rqService" style="color:#94a3b8;font-size:13px;">Service line</label>
+      <select id="rqService" required style="min-height:48px;border-radius:10px;padding:12px;background:#0f2744;color:#fff;border:1px solid rgba(56,189,248,0.35);">
+        <option value="">Select…</option>
+        <option>AI Solutions &amp; Training (from ₦80,000 · 5–10 days)</option>
+        <option>Digital Marketing / SEO / AEO (from ₦80,000/mo)</option>
+        <option>ATS CV / Cover Letter / LinkedIn (from ₦8,000 · 2–5 days)</option>
+        <option>IT / Excel / Computer Setup (from ₦15,000 · 1–7 days)</option>
+        <option>Virtual Assistance / Admin (from ₦80,000/mo)</option>
+        <option>Website / Web App (scoped quote)</option>
+        <option>Business Consultation / SOPs (from ₦80,000)</option>
+        <option>Other / not sure</option>
+      </select>
+      <label for="rqNeed" style="color:#94a3b8;font-size:13px;">One-line need</label>
+      <textarea id="rqNeed" required rows="3" placeholder="e.g. Need AI training for 8 staff in Kano + simple SOP pack" style="border-radius:10px;padding:12px;background:#0f2744;color:#fff;border:1px solid rgba(56,189,248,0.35);resize:vertical;"></textarea>
+      <label for="rqContact" style="color:#94a3b8;font-size:13px;">Your name or WhatsApp number</label>
+      <input id="rqContact" required type="text" placeholder="Name or +234…" style="min-height:48px;border-radius:10px;padding:12px;background:#0f2744;color:#fff;border:1px solid rgba(56,189,248,0.35);"/>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button type="submit" class="btn btn-primary" data-rn-event="whatsapp_click" style="min-height:48px;flex:1;">Send brief on WhatsApp →</button>
+        <button type="button" id="rqCopyBtn" class="btn btn-outline" style="min-height:48px;border-color:#38bdf8;color:#e0f2fe;">Copy brief for email</button>
+      </div>
+      <p id="rqMsg" role="status" aria-live="polite" style="margin:0;font-size:13px;color:#94a3b8;"></p>
+      <p style="margin:0;font-size:12px;color:#64748b;">Starting bands: guides from ₦2,000 (store) · career docs from ₦8,000 · service projects from ₦15,000–₦80,000+ · retainers from ₦80,000/mo. Final quote depends on scope. CAC 3770977 · SMEDAN · Kano, Nigeria.</p>
+    </form>
+  </div>
+</section>
+
 <!-- PRICING -->
 <section class="section" id="pricing">
   <div class="container">
     <div class="fade-up" style="text-align:center;margin-bottom:48px;">
-      <div class="section-label">Investment · 2026 Rates</div>
+      <div class="section-label">Investment · 2027 Rates</div>
       <h2 class="section-title" style="color:#ffffff !important;">Clear engagement options</h2>
       <p class="section-sub" style="margin:0 auto;color:#cbd5e1 !important;">Three tiers from ₦80K. Prefer free first? Path above → store → platforms → call for a scoped quote.</p>
     </div>
     <div class="pricing-grid fade-up">
       <div class="pricing-card">
-        <div class="pricing-year">2026 Rates</div>
+        <div class="pricing-year">2027 Rates</div>
         <div class="pricing-tier">Starter</div>
         <div class="pricing-price">From ₦80K</div>
         <div class="pricing-period">/ month or per project</div>
-        <div class="pricing-desc">For freelancers and small businesses needing focused, professional digital support to get started strong in 2026.</div>
+        <div class="pricing-desc">For freelancers and small businesses needing focused, professional digital support to get started strong in 2027.</div>
         <div class="pricing-features">
           <div class="pricing-feature">Social media management (2 platforms)</div>
           <div class="pricing-feature">Basic graphic design (up to 10 assets)</div>
@@ -6985,15 +7069,15 @@ button,a,.btn{touch-action:manipulation}
           <div class="pricing-feature">AI workflow setup consultation</div>
           <div class="pricing-feature">1 strategy session per month</div>
         </div>
-        <a href="#contact" class="btn btn-outline-dark" style="width:100%;justify-content:center;">Get Started</a>
+        <a href="#quote-router" class="btn btn-outline-dark" data-rn-event="quote_click" style="width:100%;justify-content:center;">Get Started</a>
       </div>
       <div class="pricing-card featured">
         <div class="pricing-popular">Most Popular</div>
-        <div class="pricing-year">2026 Rates</div>
+        <div class="pricing-year">2027 Rates</div>
         <div class="pricing-tier">Growth</div>
         <div class="pricing-price">From ₦180K</div>
         <div class="pricing-period">/ month</div>
-        <div class="pricing-desc">For growing businesses that need consistent digital execution, operations support, and AI integration in 2026.</div>
+        <div class="pricing-desc">For growing businesses that need consistent digital execution, operations support, and AI integration in 2027.</div>
         <div class="pricing-features">
           <div class="pricing-feature">Full social media management (4 platforms)</div>
           <div class="pricing-feature">Content creation &amp; scheduling (20+ posts)</div>
@@ -7004,10 +7088,10 @@ button,a,.btn{touch-action:manipulation}
           <div class="pricing-feature">Custom AI workflow automation</div>
           <div class="pricing-feature">2 consultation strategy sessions/month</div>
         </div>
-        <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;">Get Started</a>
+        <a href="#quote-router" class="btn btn-primary" data-rn-event="quote_click" style="width:100%;justify-content:center;">Request Scoped Quote</a>
       </div>
       <div class="pricing-card">
-        <div class="pricing-year">2026 Rates</div>
+        <div class="pricing-year">2027 Rates</div>
         <div class="pricing-tier">Enterprise</div>
         <div class="pricing-price" style="font-size:28px;">Custom</div>
         <div class="pricing-period">tailored to your scope</div>
@@ -7022,7 +7106,7 @@ button,a,.btn{touch-action:manipulation}
           <div class="pricing-feature">Weekly strategy &amp; performance reviews</div>
           <div class="pricing-feature">International client rates available (USD)</div>
         </div>
-        <a href="#contact" class="btn btn-gold" style="width:100%;justify-content:center;">Request a Quote</a>
+        <a href="#quote-router" class="btn btn-gold" data-rn-event="quote_click" style="width:100%;justify-content:center;">Request Scoped Quote</a>
       </div>
     </div>
     <p style="text-align:center;margin-top:24px;font-size:13px;color:#cbd5e1 !important;line-height:1.55;padding:0 12px;">💡 International clients billed in USD. One-time project rates also available. <a href="#contact" style="color:#22d3ee !important;font-weight:700;">Book a free consultation</a> to get a custom quote.</p>
@@ -9357,8 +9441,9 @@ a:not(.btn):not(.btn-primary):not(.nav-cta):not(.filter-btn) {
     {
       id: 'learn',
       title: 'RuffNeck Learn',
-      text: 'RuffNeck Learn is the LMS platform. Free course with free certificate on completion. Practical AI and digital skills for Nigerian professionals. URL: https://ruffneck-lms.vercel.app',
-      links: [{href:'https://ruffneck-lms.vercel.app', label:'Open Learn', external:true}, {href:'#platforms', label:'Platforms'}]
+      text: 'RuffNeck Learn is the LMS platform. Free course with free certificate on completion. Practical AI and digital skills for Nigerian professionals. URL: https://ruffneck-lms.vercel.app/free-course',
+      links: [{href:'https://ruffneck-lms.vercel.app/free-course', label:'Start free course', external:true}, {href:'#platforms', label:'Platforms'}]
+
     },
     {
       id: 'store',
@@ -9722,6 +9807,144 @@ function submitLeadMagnet(e) {
   var c = document.getElementById('rnLmClose');
   if (c) c.addEventListener('click', function(){ if(o) o.classList.remove('open'); });
   if (o) o.addEventListener('click', function(e){ if (e.target === o) o.classList.remove('open'); });
+})();
+</script>
+
+
+<script id="rn-cro-2027">
+(function(){
+  function rnTrack(event, payload){
+    try {
+      payload = payload || {};
+      payload.event = event;
+      payload.ts = Date.now();
+      payload.path = location.pathname + location.hash;
+      if (window.dataLayer) window.dataLayer.push(payload);
+      if (typeof gtag === 'function') gtag('event', event, payload);
+      var q = JSON.parse(localStorage.getItem('rn_events') || '[]');
+      q.push(payload);
+      localStorage.setItem('rn_events', JSON.stringify(q.slice(-80)));
+      if (window.console && console.debug) console.debug('[RN]', event, payload);
+    } catch(e){}
+  }
+  window.rnTrack = rnTrack;
+
+  // UTM capture
+  try {
+    var u = new URLSearchParams(location.search);
+    function set(id, key){ var el=document.getElementById(id); if(el) el.value = u.get(key) || sessionStorage.getItem('rn_'+key) || ''; if(u.get(key)) sessionStorage.setItem('rn_'+key, u.get(key)); }
+    set('lm_utm_source','utm_source'); set('lm_utm_medium','utm_medium'); set('lm_utm_campaign','utm_campaign');
+    var lp = document.getElementById('lm_landing_page'); if(lp) lp.value = location.href;
+  } catch(e){}
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-rn-event]');
+    if(!a) return;
+    rnTrack(a.getAttribute('data-rn-event'), {href: a.getAttribute('href')||'', text: (a.textContent||'').trim().slice(0,80)});
+  });
+
+  var form = document.getElementById('leadMagnetForm');
+  if(form){
+    form.addEventListener('focusin', function once(){ rnTrack('form_start', {form:'lead_magnet'}); form.removeEventListener('focusin', once); });
+  }
+
+  window.rnSubmitQuote = function(e){
+    if(e && e.preventDefault) e.preventDefault();
+    var svc = (document.getElementById('rqService')||{}).value || '';
+    var need = (document.getElementById('rqNeed')||{}).value || '';
+    var contact = (document.getElementById('rqContact')||{}).value || '';
+    var msg = document.getElementById('rqMsg');
+    if(!svc || !need.trim() || !contact.trim()){
+      if(msg){ msg.style.color='#fca5a5'; msg.textContent='Please complete service, need, and contact.'; }
+      return false;
+    }
+    var brief = 'RuffNeck scoped quote request\nService: '+svc+'\nNeed: '+need.trim()+'\nContact: '+contact.trim()+'\nPage: '+location.href+'\nCAC 3770977 · Kano';
+    var wa = 'https://wa.me/2348033807856?text='+encodeURIComponent(brief);
+    rnTrack('whatsapp_click', {form:'quote_router', service: svc});
+    rnTrack('quote_click', {form:'quote_router'});
+    if(msg){ msg.style.color='#86efac'; msg.textContent='Opening WhatsApp with your brief…'; }
+    window.open(wa, '_blank', 'noopener');
+    return false;
+  };
+  var copyBtn = document.getElementById('rqCopyBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var svc = (document.getElementById('rqService')||{}).value || '';
+      var need = (document.getElementById('rqNeed')||{}).value || '';
+      var contact = (document.getElementById('rqContact')||{}).value || '';
+      var brief = 'RuffNeck scoped quote request\nService: '+svc+'\nNeed: '+need.trim()+'\nContact: '+contact.trim()+'\nPage: '+location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(brief).then(function(){
+          var msg=document.getElementById('rqMsg');
+          if(msg){ msg.style.color='#86efac'; msg.textContent='Brief copied. Email ruffneckhassan@gmail.com'; }
+          rnTrack('quote_click', {method:'copy_email'});
+        });
+      }
+    });
+  }
+
+  // Patch lead magnet submit for instant download + lighter fields
+  window.submitLeadMagnet = function(e){
+    if(e && e.preventDefault) e.preventDefault();
+    var emailEl = document.getElementById('lmEmail');
+    var consent = document.getElementById('lmConsent');
+    var goalEl = document.getElementById('lmGoal');
+    var msg = document.getElementById('lmMsg');
+    var email = emailEl ? emailEl.value.trim() : '';
+    if(!email){
+      if(msg){ msg.style.display='block'; msg.style.color='#b91c1c'; msg.textContent='Enter your email.'; }
+      return false;
+    }
+    if(consent && !consent.checked){
+      if(msg){ msg.style.display='block'; msg.style.color='#b91c1c'; msg.textContent='Please accept the consent checkbox.'; }
+      return false;
+    }
+    var goal = goalEl ? goalEl.value : '';
+    try {
+      var key='rn_lead_magnet_emails';
+      var list=JSON.parse(localStorage.getItem(key)||'[]');
+      list.push({email:email, goal:goal, t:Date.now(), source:'free-guide',
+        utm_source:(document.getElementById('lm_utm_source')||{}).value,
+        utm_medium:(document.getElementById('lm_utm_medium')||{}).value,
+        utm_campaign:(document.getElementById('lm_utm_campaign')||{}).value,
+        landing_page:(document.getElementById('lm_landing_page')||{}).value});
+      localStorage.setItem(key, JSON.stringify(list.slice(-200)));
+    } catch(err){}
+    rnTrack('form_submit', {form:'lead_magnet', goal:goal});
+    var title = document.getElementById('rnLmTitle');
+    if(title) title.textContent = 'You are in — download now';
+    var body = document.querySelector('#rnLmCard .rn-lm-body');
+    if(body) body.textContent = 'Your free 20-prompt guide is ready. Download below. Optional: open WhatsApp if you want a quick brief.';
+    var dl = document.getElementById('rnLmDownload');
+    if(dl){
+      // Prefer flyer as interim asset until dedicated PDF is hosted
+      dl.href = 'https://ruffneck-entertainment.vercel.app/flyers/20-prompts.png';
+      dl.setAttribute('download','');
+      dl.textContent = 'Download guide asset now →';
+    }
+    // optional WA handoff button
+    var waBtn = document.getElementById('rnLmWa');
+    if(!waBtn){
+      var card = document.getElementById('rnLmCard');
+      if(card){
+        waBtn = document.createElement('a');
+        waBtn.id = 'rnLmWa';
+        waBtn.className = 'rn-lm-btn rn-lm-btn-outline';
+        waBtn.href = 'https://wa.me/2348033807856?text='+encodeURIComponent('Hi RuffNeck — I downloaded the free 20-prompt guide. Email: '+email+(goal?(' Goal: '+goal):''));
+        waBtn.target = '_blank';
+        waBtn.rel = 'noopener';
+        waBtn.setAttribute('data-rn-event','whatsapp_click');
+        waBtn.textContent = 'Optional: Send brief on WhatsApp';
+        var close = document.getElementById('rnLmClose');
+        if(close) card.insertBefore(waBtn, close);
+        else card.appendChild(waBtn);
+      }
+    }
+    var overlay = document.getElementById('rnLmOverlay');
+    if(overlay) overlay.classList.add('open');
+    if(msg){ msg.style.display='block'; msg.style.color='#15803d'; msg.textContent='Success — download is ready.'; }
+    return false;
+  };
 })();
 </script>
 
