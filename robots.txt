@@ -1,4 +1,54 @@
+# RuffNeck Entertainment — https://ruffneck-entertainment.vercel.app
 User-agent: *
 Allow: /
+
+# AI / answer-engine crawlers (AEO / AIO / GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Anthropic-AI
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+# Keep admin out of indexes
+User-agent: *
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /admin-blog-ux.html
 
 Sitemap: https://ruffneck-entertainment.vercel.app/sitemap.xml
