@@ -1,83 +1,64 @@
-// RuffNeck Entertainment — Service Worker (fixed)
-// Skips /api/* so CMS calls cannot hang page loading.
+const CACHE_NAME = "ruffneck-kano-run-v1";
+const PRECACHE_URLS = ["/", "/kano-run", "/manifest.json", "/icon-192.png", "/icon-512.png"];
+const OFFLINE_HTML = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Offline | Kano Run</title><style>body{margin:0;font-family:system-ui,sans-serif;background:#0b0f19;color:#f8fafc;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:1.5rem}.box{max-width:420px;background:#131b2e;border:1px solid #1e293b;border-radius:14px;padding:2rem 1.5rem}h1{color:#f59e0b;font-size:1.5rem}p{color:#94a3b8;line-height:1.6}button{background:#f59e0b;color:#0b0f19;border:none;padding:.75rem 1.4rem;font-weight:700;border-radius:8px;cursor:pointer;min-height:44px}</style></head><body><div class="box"><h1>You're Offline</h1><p>Kano Run needs a connection to load the live game. Check data or Wi-Fi and retry.</p><button onclick="location.reload()">Retry Connection</button></div></body></html>`;
 
-const CACHE_NAME = 'ruffneck-v2026-09-01-noload';
-
-const PRECACHE_URLS = [
-  '/',
-  '/manifest.json',
-  '/favicon.png',
-  '/favicon-16x16.png',
-  '/favicon-32x32.png',
-  '/apple-touch-icon.png',
-  '/icon-192.png',
-  '/icon-512.png'
-];
-
-self.addEventListener('install', (event) => {
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).catch(function(){})
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        PRECACHE_URLS.map((url) =>
+          cache.add(url).catch(() => undefined)
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((names) =>
-      Promise.all(names.filter((name) => name !== CACHE_NAME).map((name) => caches.delete(name)))
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
 });
 
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
 
-  const url = new URL(req.url);
-
-  // Never intercept APIs, analytics, payments, or third-party — browser handles these
-  if (url.pathname.indexOf('/api/') === 0) return;
-  const skip = [
-    'flutterwave.com',
-    'google-analytics.com',
-    'googletagmanager.com',
-    'script.google.com',
-    'hooks.zapier.com',
-    'calendly.com',
-    'vercel-insights',
-    'translate.google'
-  ].some((domain) => url.hostname.includes(domain) || url.href.includes(domain));
-  if (skip) return;
-
-  const isHTMLPage = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
-
-  if (isHTMLPage) {
+  if (event.request.mode === "navigate") {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          try {
-            const resClone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, resClone)).catch(function(){});
-          } catch (e) {}
-          return res;
+      fetch(event.request)
+        .then((response) => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          return response;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('/')))
+        .catch(() =>
+          caches.match(event.request).then(
+            (cached) =>
+              cached ||
+              new Response(OFFLINE_HTML, {
+                headers: { "Content-Type": "text/html; charset=utf-8" }
+              })
+          )
+        )
     );
-  } else {
-    event.respondWith(
-      caches.match(req).then((cached) => {
-        if (cached) return cached;
-        return fetch(req)
-          .then((res) => {
-            try {
-              const resClone = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(req, resClone)).catch(function(){});
-            } catch (e) {}
-            return res;
-          })
-          .catch(() => cached);
-      })
-    );
+    return;
   }
+
+  event.respondWith(
+    caches.match(event.request).then(
+      (cached) =>
+        cached ||
+        fetch(event.request).then((response) => {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          return response;
+        })
+    )
+  );
 });

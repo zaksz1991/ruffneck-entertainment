@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Kano Run Game | Play Free Browser Game from Kano | RuffNeck Entertainment</title>
-  <meta name="description" content="Play Kano Run — a free browser game from RuffNeck Entertainment in Kano, Nigeria. Beat your high score, share on WhatsApp or X, then grab our free 2027 AI Playbook and free AI course."/>
-  <meta name="keywords" content="Kano Run, Kano game, free browser game Nigeria, RuffNeck Entertainment, Kano Nigeria game"/>
-  <link rel="canonical" href="https://ruffneck-entertainment.vercel.app/kano-run"/>
-  <meta name="robots" content="index,follow"/>
-  <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://ruffneck-entertainment.vercel.app/kano-run"/>
-  <meta property="og:title" content="Kano Run — Free Browser Game | RuffNeck Entertainment"/>
-  <meta property="og:description" content="Play Kano Run free in your browser. High score challenge from Kano, Nigeria. Share on WhatsApp & X."/>
-  <meta property="og:image" content="https://ruffneck-entertainment.vercel.app/og-image.png"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Kano Run — Free Browser Game | RuffNeck"/>
-  <meta name="twitter:description" content="Play free. Beat your high score. Share it. From RuffNeck Entertainment, Kano."/>
-  <meta name="twitter:image" content="https://ruffneck-entertainment.vercel.app/og-image.png"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Kano Run | RuffNeck Entertainment Kano</title>
+  <meta name="description" content="Play Kano Run free in your browser — RuffNeck Entertainment, Kano, Nigeria. Fullscreen, install as app, share high score on WhatsApp." />
+  <link rel="canonical" href="https://ruffneck-entertainment.vercel.app/kano-run" />
+  <meta name="theme-color" content="#f59e0b" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <meta property="og:title" content="Play Kano Run | RuffNeck Entertainment" />
+  <meta property="og:description" content="Can you beat my high score in Kano Run? Play free on RuffNeck Entertainment!" />
+  <meta property="og:url" content="https://ruffneck-entertainment.vercel.app/kano-run" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://ruffneck-entertainment.vercel.app/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Play Kano Run | RuffNeck Entertainment" />
+  <meta name="twitter:description" content="Free browser game from Kano. Share your high score on WhatsApp." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -24,17 +24,11 @@
     "name": "Kano Run",
     "url": "https://ruffneck-entertainment.vercel.app/kano-run",
     "sameAs": "https://kano-run.ai.studio",
-    "description": "Free browser game from RuffNeck Entertainment, based in Kano, Nigeria. Play, beat your high score, and share.",
-    "gamePlatform": ["Web browser", "Mobile browser"],
+    "playMode": "SinglePlayer",
     "applicationCategory": "Game",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "NGN",
-      "availability": "https://schema.org/InStock"
-    },
-    "author": {
+    "operatingSystem": "Web Browser",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NGN" },
+    "publisher": {
       "@type": "Organization",
       "name": "RuffNeck Entertainment",
       "url": "https://ruffneck-entertainment.vercel.app/",
@@ -48,108 +42,247 @@
   }
   </script>
   <style>
-    :root { --bg:#071628; --card:#0f2744; --cyan:#00B4D8; --text:#e2e8f0; --muted:#94a3b8; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-    a { color: #67e8f9; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 16px; }
-    header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:12px 0 20px; border-bottom:1px solid rgba(0,180,216,.25); }
-    .brand { font-weight:800; color:#fff; text-decoration:none; font-size:1.05rem; }
-    .nav a { margin-left:12px; text-decoration:none; color:var(--muted); font-weight:600; font-size:.9rem; }
-    .nav a:hover { color:var(--cyan); }
-    h1 { font-size: clamp(1.4rem, 4vw, 2rem); margin: 20px 0 10px; color:#fff; }
-    .lead { color:var(--muted); margin:0 0 20px; max-width:62ch; }
-    .frame-wrap {
-      position: relative; width: 100%;
-      background: #000; border-radius: 14px; overflow: hidden;
-      border: 1px solid rgba(0,180,216,.35);
-      min-height: 70vh;
+    :root {
+      --bg-dark: #0b0f19;
+      --card-bg: #131b2e;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5d;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
     }
-    .frame-wrap iframe {
-      width: 100%; height: min(80vh, 720px); min-height: 480px;
-      border: 0; display: block; background:#000;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 1.5rem 1rem;
     }
-    .actions { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 8px; }
-    .btn {
-      display:inline-flex; align-items:center; justify-content:center;
-      min-height:48px; padding:12px 18px; border-radius:12px;
-      font-weight:800; text-decoration:none; font-size:.95rem; border:none; cursor:pointer;
+    .kr-wrapper { max-width: 1000px; margin: 0 auto; }
+    .kr-header { text-align: center; margin-bottom: 1.5rem; }
+    .kr-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
     }
-    .btn-primary { background:var(--cyan); color:#06101c; }
-    .btn-outline { background:transparent; color:#e0f2fe; border:2px solid #38bdf8; }
-    .btn-wa { background:#25D366; color:#fff; }
-    .btn-x { background:#111; color:#fff; border:1px solid #333; }
-    .cta-box {
-      margin: 28px 0; padding: 18px; border-radius: 14px;
-      background: var(--card); border: 1px solid rgba(0,180,216,.25);
+    .kr-header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
     }
-    .cta-box h2 { margin:0 0 8px; font-size:1.15rem; color:#fff; }
-    .cta-box p { margin:0 0 14px; color:var(--muted); }
-    footer { margin: 32px 0 16px; color:var(--muted); font-size:.85rem; border-top:1px solid rgba(148,163,184,.2); padding-top:16px; }
-    @media (max-width: 480px) {
-      .frame-wrap iframe { min-height: 420px; height: 70vh; }
-      .btn { width: 100%; }
+    .kr-header p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1rem;
     }
+    .kr-game-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+    .kr-iframe-container {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+    }
+    @media (max-width: 640px) {
+      .kr-iframe-container { padding-top: 125%; }
+    }
+    .kr-iframe-container iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    .kr-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: #0f172a;
+    }
+    .kr-btn-group { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .kr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.1rem;
+      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .kr-btn:active { transform: scale(0.97); }
+    .kr-btn-primary { background: var(--accent); color: #0b0f19; }
+    .kr-btn-primary:hover { background: var(--accent-hover); }
+    .kr-btn-secondary {
+      background: #1e293b;
+      color: var(--text-main);
+      border: 1px solid #334155;
+    }
+    .kr-btn-secondary:hover { background: #334155; }
+    .kr-btn-whatsapp { background: var(--whatsapp); color: #052e16; }
+    .kr-btn-whatsapp:hover { background: var(--whatsapp-hover); }
+    .kr-fallback-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.85rem;
+    }
+    .kr-fallback-note a { color: var(--accent); }
+    .kr-cta-box {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .kr-cta-box h2 { font-size: 1.2rem; margin-bottom: 0.25rem; }
+    .kr-cta-box p { color: var(--text-muted); font-size: 0.92rem; }
+    .kr-nav {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+      margin-bottom: 1rem; font-size: 0.9rem;
+    }
+    .kr-nav a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
+    .kr-nav a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="/">RuffNeck Entertainment</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/">Home</a>
-        <a href="/#free-guide">Free Playbook</a>
-        <a href="/store">Store</a>
-        <a href="https://ruffneck-lms.vercel.app/free-course" rel="noopener" target="_blank">Free Course</a>
-      </nav>
+  <main class="kr-wrapper">
+    <nav class="kr-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/#free-guide">Free Playbook</a>
+      <a href="/store">Store</a>
+      <a href="https://ruffneck-lms.vercel.app/free-course" target="_blank" rel="noopener">Free Course</a>
+    </nav>
+    <header class="kr-header">
+      <span class="kr-badge">RuffNeck Arcade</span>
+      <h1>Play Kano Run</h1>
+      <p>
+        Free browser game from <strong>RuffNeck Entertainment</strong> in Kano, Nigeria.
+        Jump in, go fullscreen, install on your phone, and challenge friends on WhatsApp.
+      </p>
     </header>
 
-    <h1>Kano Run — Free Browser Game from Kano, Nigeria</h1>
-    <p class="lead">
-      Play <strong>Kano Run</strong> free in your browser. Chase a high score, share it with friends, then level up your business skills with RuffNeck’s free 2027 AI Playbook and free AI course with certificate.
-      Built under the RuffNeck Entertainment brand (CAC 3770977) based in Kano.
-    </p>
-
-    <div class="actions">
-      <a class="btn btn-primary" href="https://kano-run.ai.studio" target="_blank" rel="noopener">Play Full Screen →</a>
-      <a class="btn btn-wa" id="shareWa" href="#" target="_blank" rel="noopener">Share high score on WhatsApp</a>
-      <a class="btn btn-x" id="shareX" href="#" target="_blank" rel="noopener">Share on X</a>
-    </div>
-
-    <div class="frame-wrap" id="gameFrame">
-      <iframe
-        title="Kano Run game"
-        src="https://kano-run.ai.studio"
-        loading="lazy"
-        allow="fullscreen; gamepad; autoplay"
-        referrerpolicy="no-referrer-when-downgrade"
-      ></iframe>
-    </div>
-    <p style="font-size:.85rem;color:var(--muted);margin-top:10px;">
-      If the game does not load inside this page (some browsers block embeds), use <strong>Play Full Screen</strong>.
-    </p>
-
-    <div class="cta-box">
-      <h2>After you play — grow with RuffNeck</h2>
-      <p>Free AI Operations Playbook 2027 · Free AI course + certificate · Paid services from Kano for Nigerian SMEs.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/#free-guide">Get Free 2027 Playbook</a>
-        <a class="btn btn-outline" href="https://ruffneck-lms.vercel.app/free-course" target="_blank" rel="noopener">Free course + certificate</a>
-        <a class="btn btn-outline" href="https://wa.me/2348033807856?text=Hi%20RuffNeck%20—%20I%20played%20Kano%20Run" target="_blank" rel="noopener">WhatsApp RuffNeck</a>
+    <section class="kr-game-card" aria-label="Kano Run Game">
+      <div class="kr-iframe-container" id="gameContainer">
+        <iframe
+          id="kanoRunFrame"
+          src="https://kano-run.ai.studio"
+          title="Kano Run Game by RuffNeck Entertainment"
+          allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
       </div>
-    </div>
 
-    <footer>
-      © 2027 RuffNeck Entertainment · CAC 3770977 · Kano, Nigeria ·
-      <a href="https://g.page/r/CftIBrQZdykGEBM/review" rel="noopener" target="_blank">Leave a Google review</a>
-    </footer>
-  </div>
+      <div class="kr-toolbar">
+        <div class="kr-btn-group">
+          <button type="button" class="kr-btn kr-btn-primary" id="fullscreenBtn">⛶ Fullscreen</button>
+          <a href="https://kano-run.ai.studio" target="_blank" rel="noopener noreferrer" class="kr-btn kr-btn-secondary">↗ Play in New Tab</a>
+          <button type="button" class="kr-btn kr-btn-secondary" id="installPwaBtn" style="display:none;">📲 Install App</button>
+          <!-- Uncomment after uploading kano-run.apk to repo root:
+          <a href="/kano-run.apk" download class="kr-btn kr-btn-primary">⬇ Download APK (Android)</a>
+          -->
+        </div>
+        <a
+          id="whatsappShareBtn"
+          href="https://wa.me/?text=I%27m%20playing%20Kano%20Run%20on%20RuffNeck%20Entertainment!%20Can%20you%20beat%20my%20score%3F%20Play%20free%3A%20https%3A%2F%2Fruffneck-entertainment.vercel.app%2Fkano-run"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="kr-btn kr-btn-whatsapp">💬 Share on WhatsApp</a>
+      </div>
+    </section>
+
+    <p class="kr-fallback-note">
+      If the game stays blank, use
+      <a href="https://kano-run.ai.studio" target="_blank" rel="noopener noreferrer">Play Full Screen Directly</a>.
+      On iPhone: Share → Add to Home Screen for the app-like experience.
+    </p>
+
+    <section class="kr-cta-box">
+      <div>
+        <h2>Want Practical AI &amp; Digital Systems for Your Business?</h2>
+        <p>Free 2027 Playbook · Free AI course + certificate · AI training &amp; digital marketing from Kano.</p>
+      </div>
+      <div class="kr-btn-group">
+        <a href="/#free-guide" class="kr-btn kr-btn-primary">Free 2027 Playbook</a>
+        <a href="https://ruffneck-lms.vercel.app/free-course" target="_blank" rel="noopener noreferrer" class="kr-btn kr-btn-secondary">RuffNeck Learn</a>
+        <a href="https://g.page/r/CftIBrQZdykGEBM/review" target="_blank" rel="noopener" class="kr-btn kr-btn-secondary">Google Review</a>
+      </div>
+    </section>
+  </main>
+
   <script>
     (function () {
-      var text = encodeURIComponent('I am playing Kano Run from RuffNeck Entertainment (Kano)! Try it: https://ruffneck-entertainment.vercel.app/kano-run');
-      var url = encodeURIComponent('https://ruffneck-entertainment.vercel.app/kano-run');
-      document.getElementById('shareWa').href = 'https://wa.me/?text=' + text;
-      document.getElementById('shareX').href = 'https://twitter.com/intent/tweet?text=' + text + '&url=' + url;
+      var fullscreenBtn = document.getElementById("fullscreenBtn");
+      var gameContainer = document.getElementById("gameContainer");
+      var fallbackUrl = "https://kano-run.ai.studio";
+
+      fullscreenBtn.addEventListener("click", function () {
+        if (gameContainer.requestFullscreen) {
+          gameContainer.requestFullscreen().catch(function () {
+            window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+          });
+        } else if (gameContainer.webkitRequestFullscreen) {
+          gameContainer.webkitRequestFullscreen();
+        } else if (gameContainer.msRequestFullscreen) {
+          gameContainer.msRequestFullscreen();
+        } else {
+          window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+        }
+      });
+
+      var deferredPrompt;
+      var installBtn = document.getElementById("installPwaBtn");
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.style.display = "inline-flex";
+      });
+      if (installBtn) {
+        installBtn.addEventListener("click", function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () {
+            deferredPrompt = null;
+            installBtn.style.display = "none";
+          });
+        });
+      }
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js").catch(function () {});
+        });
+      }
     })();
   </script>
 </body>
