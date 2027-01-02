@@ -3,284 +3,425 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Play Kano Run | RuffNeck Entertainment Kano</title>
-  <meta name="description" content="Play Kano Run free in your browser — RuffNeck Entertainment, Kano, Nigeria. Fullscreen, install as app, share high score on WhatsApp." />
+  <title>Kano Run | Nigerian Street Arcade PWA — RuffNeck Entertainment</title>
+  <meta name="description" content="Play Kano Run, a comic-styled Nigerian browser game by RuffNeck Entertainment. Drive a Keke Napep through Kano streets — free PWA, zero app-store downloads. CAC 3770977." />
+  <meta name="keywords" content="Kano Run, Nigerian browser games, Keke Napep game, arcade PWA, RuffNeck Entertainment, mobile web game Nigeria, Kano game" />
+  <meta name="theme-color" content="#1E2430" />
   <link rel="canonical" href="https://ruffneck-entertainment.vercel.app/kano-run" />
-  <meta name="theme-color" content="#f59e0b" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
-  <meta property="og:title" content="Play Kano Run | RuffNeck Entertainment" />
-  <meta property="og:description" content="Can you beat my high score in Kano Run? Play free on RuffNeck Entertainment!" />
-  <meta property="og:url" content="https://ruffneck-entertainment.vercel.app/kano-run" />
+
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://ruffneck-entertainment.vercel.app/og-image.png" />
+  <meta property="og:title" content="Kano Run — Hustle, Survive &amp; Drive in Kano" />
+  <meta property="og:description" content="Instant browser-first PWA arcade. Keke Napep runs, golden-hour Kano streets, zero downloads." />
+  <!-- Upload og-kano-run.png (1200x630) to site root. Falls back: copy og-image.png → og-kano-run.png -->
+  <meta property="og:image" content="https://ruffneck-entertainment.vercel.app/og-kano-run.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://ruffneck-entertainment.vercel.app/kano-run" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Play Kano Run | RuffNeck Entertainment" />
-  <meta name="twitter:description" content="Free browser game from Kano. Share your high score on WhatsApp." />
+  <meta name="twitter:title" content="Kano Run | Nigerian Street Arcade PWA" />
+  <meta name="twitter:description" content="One Keke. Play free in your browser. By RuffNeck Entertainment, Kano." />
+  <meta name="twitter:image" content="https://ruffneck-entertainment.vercel.app/og-kano-run.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "VideoGame",
-    "name": "Kano Run",
-    "url": "https://ruffneck-entertainment.vercel.app/kano-run",
-    "sameAs": "https://kano-run.ai.studio",
-    "playMode": "SinglePlayer",
-    "applicationCategory": "Game",
-    "operatingSystem": "Web Browser",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NGN" },
-    "publisher": {
-      "@type": "Organization",
-      "name": "RuffNeck Entertainment",
-      "url": "https://ruffneck-entertainment.vercel.app/",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Kano",
-        "addressRegion": "Kano State",
-        "addressCountry": "NG"
+    "@graph": [
+      {
+        "@type": ["WebApplication", "VideoGame"],
+        "name": "Kano Run",
+        "applicationCategory": "GameApplication",
+        "genre": "Arcade",
+        "operatingSystem": "Any (PWA / Web Browser)",
+        "url": "https://ruffneck-entertainment.vercel.app/kano-run",
+        "sameAs": "https://kano-run.ai.studio",
+        "image": "https://ruffneck-entertainment.vercel.app/og-kano-run.png",
+        "description": "Comic-styled Nigerian street PWA game featuring Keke Napep runs and golden-hour Kano challenges. Free to play in the browser.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "RuffNeck Entertainment",
+          "identifier": "CAC 3770977",
+          "url": "https://ruffneck-entertainment.vercel.app/"
+        },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NGN" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to download Kano Run from an app store?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Kano Run is a Progressive Web App. Open it in your browser or play at kano-run.ai.studio and add to home screen for standalone play."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who created Kano Run?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kano Run is published by RuffNeck Entertainment (CAC 3770977), based in Kano, Nigeria, and developed by Hassan Zakariya."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Kano Run free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The browser build is free on mobile and desktop."
+            }
+          }
+        ]
       }
-    }
+    ]
   }
   </script>
+
   <style>
     :root {
-      --bg-dark: #0b0f19;
-      --card-bg: #131b2e;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --whatsapp: #25d366;
-      --whatsapp-hover: #1ebe5d;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #1e293b;
+      --keke-amber: #F59E0B;
+      --keke-amber-hover: #FBBF24;
+      --sandstone: #C98A54;
+      --laterite: #9E5B3B;
+      --dusk-ink: #1E2430;
+      --dusk-surface: #272E3D;
+      --dusk-border: rgba(201, 138, 84, 0.25);
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --radius: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-dark);
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--dusk-ink);
       color: var(--text-main);
       line-height: 1.6;
-      padding: 1.5rem 1rem;
+      overflow-x: hidden;
     }
-    .kr-wrapper { max-width: 1000px; margin: 0 auto; }
-    .kr-header { text-align: center; margin-bottom: 1.5rem; }
-    .kr-badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
+    h1, h2, h3, .brand { font-family: Montserrat, sans-serif; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(30, 36, 48, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--dusk-border);
     }
-    .kr-header h1 {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 800;
-      margin-bottom: 0.5rem;
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 0; gap: 1rem; flex-wrap: wrap;
     }
-    .kr-header p {
-      color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto;
-      font-size: 1rem;
+    .brand { font-weight: 900; font-size: 1.2rem; color: var(--keke-amber); }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+    .nav-links a:hover { color: var(--keke-amber); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.85rem 1.5rem; min-height: 48px; border-radius: 12px;
+      font-family: Montserrat, sans-serif; font-weight: 800; font-size: 0.95rem;
+      cursor: pointer; border: none; transition: transform 0.15s, background 0.15s;
     }
-    .kr-game-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    .btn-primary {
+      background: var(--keke-amber); color: var(--dusk-ink);
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28);
     }
-    .kr-iframe-container {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      background: #000;
+    .btn-primary:hover { background: var(--keke-amber-hover); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent; color: var(--text-main);
+      border: 1.5px solid var(--sandstone);
     }
-    @media (max-width: 640px) {
-      .kr-iframe-container { padding-top: 125%; }
+    .btn-wa { background: #25D366; color: #052e16; }
+
+    .hero {
+      padding: 3.5rem 0 3rem;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.14), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(158, 91, 59, 0.18), transparent 40%);
     }
-    .kr-iframe-container iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: 0;
+    .hero-grid {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: center;
     }
-    .kr-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 1rem 1.25rem;
-      border-top: 1px solid var(--border);
-      background: #0f172a;
+    .badge {
+      display: inline-block; padding: 0.35rem 0.85rem; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--keke-amber); font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem;
     }
-    .kr-btn-group { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-    .kr-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1.1rem;
-      min-height: 44px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s ease, background-color 0.2s ease;
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 900; line-height: 1.1; margin-bottom: 1rem;
     }
-    .kr-btn:active { transform: scale(0.97); }
-    .kr-btn-primary { background: var(--accent); color: #0b0f19; }
-    .kr-btn-primary:hover { background: var(--accent-hover); }
-    .kr-btn-secondary {
-      background: #1e293b;
-      color: var(--text-main);
-      border: 1px solid #334155;
+    .hero h1 span { color: var(--keke-amber); }
+    .hero p { font-size: 1.05rem; color: var(--text-muted); max-width: 52ch; margin-bottom: 1.75rem; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.25rem; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; color: var(--sandstone); font-weight: 600; }
+
+    .play-frame {
+      border-radius: 20px; overflow: hidden; border: 2px solid var(--dusk-border);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45); background: #000;
+      position: relative; width: 100%; padding-top: 56.25%;
     }
-    .kr-btn-secondary:hover { background: #334155; }
-    .kr-btn-whatsapp { background: var(--whatsapp); color: #052e16; }
-    .kr-btn-whatsapp:hover { background: var(--whatsapp-hover); }
-    .kr-fallback-note {
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 0.85rem;
+    @media (max-width: 640px) { .play-frame { padding-top: 120%; } }
+    .play-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    section { padding: 3.5rem 0; }
+    .section-header { text-align: center; max-width: 640px; margin: 0 auto 2.5rem; }
+    .section-header h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-bottom: 0.65rem; color: #fff; }
+    .section-header p { color: var(--text-muted); }
+
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .card {
+      background: var(--dusk-surface); border: 1px solid var(--dusk-border);
+      border-radius: var(--radius); padding: 1.75rem;
+      transition: transform 0.2s, border-color 0.2s;
     }
-    .kr-fallback-note a { color: var(--accent); }
-    .kr-cta-box {
-      margin-top: 2rem;
-      padding: 1.5rem;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+    .card:hover { transform: translateY(-4px); border-color: var(--keke-amber); }
+    .card-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14); color: var(--keke-amber);
+      display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 1rem;
     }
-    .kr-cta-box h2 { font-size: 1.2rem; margin-bottom: 0.25rem; }
-    .kr-cta-box p { color: var(--text-muted); font-size: 0.92rem; }
-    .kr-nav {
-      display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
-      margin-bottom: 1rem; font-size: 0.9rem;
+    .card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; color: #fff; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .strip {
+      background: linear-gradient(135deg, #272E3D, #1E2430);
+      border: 1px solid var(--dusk-border); border-radius: 20px;
+      padding: 2.5rem; display: grid; grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.75rem; align-items: center;
     }
-    .kr-nav a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
-    .kr-nav a:hover { color: var(--accent); }
+    .steps { list-style: none; display: grid; gap: 1rem; margin-top: 1.25rem; }
+    .steps li { display: flex; gap: 0.85rem; color: var(--text-muted); }
+    .step-num {
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
+      background: var(--keke-amber); color: var(--dusk-ink);
+      font-weight: 800; font-family: Montserrat, sans-serif; font-size: 0.85rem;
+      display: grid; place-items: center;
+    }
+
+    .faq-grid { max-width: 780px; margin: 0 auto; display: grid; gap: 0.85rem; }
+    details {
+      background: var(--dusk-surface); border: 1px solid var(--dusk-border);
+      border-radius: 12px; padding: 1.1rem 1.35rem;
+    }
+    summary {
+      font-family: Montserrat, sans-serif; font-weight: 700; cursor: pointer;
+      list-style: none; color: #fff; min-height: 44px; display: flex; align-items: center;
+    }
+    details p { margin-top: 0.75rem; color: var(--text-muted); font-size: 0.95rem; }
+
+    .cta-site {
+      margin-top: 2rem; padding: 1.5rem; border-radius: 16px;
+      background: var(--dusk-surface); border: 1px solid var(--dusk-border);
+      display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+    }
+    .cta-site h2 { font-size: 1.15rem; color: #fff; }
+    .cta-site p { color: var(--text-muted); font-size: 0.92rem; }
+
+    footer {
+      border-top: 1px solid var(--dusk-border); padding: 2rem 0;
+      color: var(--text-muted); font-size: 0.88rem;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    footer a { color: var(--keke-amber); font-weight: 600; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .features-grid, .strip { grid-template-columns: 1fr; }
+      .hero { padding-top: 2rem; }
+      .strip { padding: 1.5rem; }
+    }
   </style>
 </head>
 <body>
-  <main class="kr-wrapper">
-    <nav class="kr-nav" aria-label="Site">
-      <a href="/">Home</a>
-      <a href="/#free-guide">Free Playbook</a>
-      <a href="/store">Store</a>
-      <a href="https://ruffneck-lms.vercel.app/free-course" target="_blank" rel="noopener">Free Course</a>
-    </nav>
-    <header class="kr-header">
-      <span class="kr-badge">RuffNeck Arcade</span>
-      <h1>Play Kano Run</h1>
-      <p>
-        Free browser game from <strong>RuffNeck Entertainment</strong> in Kano, Nigeria.
-        Jump in, go fullscreen, install on your phone, and challenge friends on WhatsApp.
-      </p>
-    </header>
+  <header>
+    <div class="container nav">
+      <a href="/kano-run" class="brand">KANO RUN</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#play">Play</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="/">RuffNeck Home</a>
+        <a href="https://kano-run.ai.studio" class="btn btn-primary" style="padding:0.5rem 1rem;min-height:40px;font-size:0.85rem;" target="_blank" rel="noopener">Play Now</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="kr-game-card" aria-label="Kano Run Game">
-      <div class="kr-iframe-container" id="gameContainer">
-        <iframe
-          id="kanoRunFrame"
-          src="https://kano-run.ai.studio"
-          title="Kano Run Game by RuffNeck Entertainment"
-          allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope"
-          loading="lazy"
-          allowfullscreen>
-        </iframe>
-      </div>
-
-      <div class="kr-toolbar">
-        <div class="kr-btn-group">
-          <button type="button" class="kr-btn kr-btn-primary" id="fullscreenBtn">⛶ Fullscreen</button>
-          <a href="https://kano-run.ai.studio" target="_blank" rel="noopener noreferrer" class="kr-btn kr-btn-secondary">↗ Play in New Tab</a>
-          <button type="button" class="kr-btn kr-btn-secondary" id="installPwaBtn" style="display:none;">📲 Install App</button>
-          <!-- Uncomment after uploading kano-run.apk to repo root:
-          <a href="/kano-run.apk" download class="kr-btn kr-btn-primary">⬇ Download APK (Android)</a>
-          -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Instant Browser PWA · Zero App Store</span>
+          <h1>Hustle, Survive &amp; Drive the Streets of <span>Kano</span></h1>
+          <p>
+            A free Nigerian browser arcade from <strong>RuffNeck Entertainment</strong>.
+            Keke Napep energy, golden-hour streets, and instant play — no heavy downloads.
+          </p>
+          <div class="cta-group">
+            <a href="#play" class="btn btn-primary">Play Kano Run Free</a>
+            <a href="https://kano-run.ai.studio" class="btn btn-secondary" target="_blank" rel="noopener">Open Full Screen</a>
+            <button type="button" id="installBtn" class="btn btn-secondary" hidden>Add to Home Screen</button>
+            <a class="btn btn-wa" target="_blank" rel="noopener"
+               href="https://wa.me/?text=I%27m%20playing%20Kano%20Run%20by%20RuffNeck%20Entertainment!%20Can%20you%20beat%20my%20score%3F%20https%3A%2F%2Fruffneck-entertainment.vercel.app%2Fkano-run">Share on WhatsApp</a>
+          </div>
+          <div class="trust-row">
+            <span>⚡ Fast on mobile data</span>
+            <span>🎮 Nigerian browser games</span>
+            <span>🏛 RuffNeck · CAC 3770977 · Kano</span>
+          </div>
         </div>
-        <a
-          id="whatsappShareBtn"
-          href="https://wa.me/?text=I%27m%20playing%20Kano%20Run%20on%20RuffNeck%20Entertainment!%20Can%20you%20beat%20my%20score%3F%20Play%20free%3A%20https%3A%2F%2Fruffneck-entertainment.vercel.app%2Fkano-run"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="kr-btn kr-btn-whatsapp">💬 Share on WhatsApp</a>
+        <div>
+          <div class="play-frame" id="gameContainer" aria-label="Kano Run game preview">
+            <iframe src="https://kano-run.ai.studio" title="Kano Run by RuffNeck Entertainment" allow="fullscreen; autoplay; gamepad" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin-top:0.75rem;">
+            If the frame is blank, use <a href="https://kano-run.ai.studio" style="color:var(--keke-amber);font-weight:700;" target="_blank" rel="noopener">Full Screen play</a>.
+          </p>
+        </div>
       </div>
     </section>
 
-    <p class="kr-fallback-note">
-      If the game stays blank, use
-      <a href="https://kano-run.ai.studio" target="_blank" rel="noopener noreferrer">Play Full Screen Directly</a>.
-      On iPhone: Share → Add to Home Screen for the app-like experience.
-    </p>
-
-    <section class="kr-cta-box">
-      <div>
-        <h2>Want Practical AI &amp; Digital Systems for Your Business?</h2>
-        <p>Free 2027 Playbook · Free AI course + certificate · AI training &amp; digital marketing from Kano.</p>
+    <section id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for Street Hustle</h2>
+          <p>Short arcade sessions with Northern Nigerian flavour — Keke Napep runs, comic energy, and one-tap mobile play.</p>
+        </div>
+        <div class="features-grid">
+          <article class="card">
+            <div class="card-icon">🛺</div>
+            <h3>Keke Napep Runs</h3>
+            <p>Arcade pace inspired by real Kano street energy — weave, survive, and chase a better streak every run.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🌅</div>
+            <h3>Kano Street Comic Feel</h3>
+            <p>Warm amber palette and local character — made to stand out from generic neon racers.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📱</div>
+            <h3>Instant PWA Play</h3>
+            <p>Skip app stores. Play in Chrome or Safari, then Add to Home Screen for standalone play.</p>
+          </article>
+        </div>
       </div>
-      <div class="kr-btn-group">
-        <a href="/#free-guide" class="kr-btn kr-btn-primary">Free 2027 Playbook</a>
-        <a href="https://ruffneck-lms.vercel.app/free-course" target="_blank" rel="noopener noreferrer" class="kr-btn kr-btn-secondary">RuffNeck Learn</a>
-        <a href="https://g.page/r/CftIBrQZdykGEBM/review" target="_blank" rel="noopener" class="kr-btn kr-btn-secondary">Google Review</a>
+    </section>
+
+    <section id="play">
+      <div class="container">
+        <div class="section-header">
+          <h2>Play Free in Your Browser</h2>
+          <p>Keywords people search: <strong style="color:#fff;">Nigerian browser games</strong>, <strong style="color:#fff;">Keke Napep game</strong>, <strong style="color:#fff;">Kano Run</strong>.</p>
+        </div>
+        <div style="text-align:center;" class="cta-group">
+          <a href="https://kano-run.ai.studio" class="btn btn-primary" target="_blank" rel="noopener">Start Run on kano-run.ai.studio →</a>
+          <button type="button" class="btn btn-secondary" id="fullscreenBtn">⛶ Fullscreen embed</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container strip">
+        <div>
+          <h2 style="color:#fff;font-size:1.5rem;">Play like a native app in seconds</h2>
+          <p style="color:var(--text-muted);margin-top:0.5rem;">No 400MB downloads. Install from the browser when your device supports it.</p>
+          <ul class="steps">
+            <li><span class="step-num">1</span><span>Tap <strong style="color:#fff;">Play Kano Run Free</strong> or open the full-screen game.</span></li>
+            <li><span class="step-num">2</span><span>Browser menu → <strong style="color:#fff;">Add to Home Screen</strong> / Install App.</span></li>
+            <li><span class="step-num">3</span><span>Launch full-screen anytime and beat your high score.</span></li>
+          </ul>
+        </div>
+        <div style="text-align:center;">
+          <a href="https://kano-run.ai.studio" class="btn btn-primary" style="width:100%;max-width:280px;" target="_blank" rel="noopener">Start Your First Run →</a>
+          <p style="font-size:0.85rem;color:var(--sandstone);margin-top:0.85rem;">Android · iOS · Desktop</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-header"><h2>FAQ</h2></div>
+        <div class="faq-grid">
+          <details open>
+            <summary>Do I need Google Play or the App Store?</summary>
+            <p>No. Kano Run is a browser / PWA experience. Play at kano-run.ai.studio or embed on this page, then pin to your home screen.</p>
+          </details>
+          <details>
+            <summary>Is Kano Run free?</summary>
+            <p>Yes. The browser launch build is free on mobile and desktop.</p>
+          </details>
+          <details>
+            <summary>Who publishes Kano Run?</summary>
+            <p>RuffNeck Entertainment (CAC 3770977), Kano, Nigeria — founded by Hassan Zakariya.</p>
+          </details>
+        </div>
+
+        <div class="cta-site">
+          <div>
+            <h2>After you play — grow with RuffNeck</h2>
+            <p>Free 20 AI Prompts + 2027 Playbook · Free AI course with certificate · Services for Nigerian SMEs.</p>
+          </div>
+          <div class="cta-group">
+            <a href="/store" class="btn btn-primary">Free prompts in Store</a>
+            <a href="/#free-guide" class="btn btn-secondary">2027 Playbook</a>
+            <a href="https://ruffneck-lms.vercel.app/free-course" class="btn btn-secondary" target="_blank" rel="noopener">Free course</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
+  <footer>
+    <div class="container footer-row">
+      <div><strong style="color:#fff;">RuffNeck Entertainment</strong> · CAC 3770977 · Kano, Nigeria</div>
+      <div>
+        <a href="/">Home</a> ·
+        <a href="/store">Store</a> ·
+        <a href="https://g.page/r/CftIBrQZdykGEBM/review" target="_blank" rel="noopener">Google Review</a>
+        · © 2027 Kano Run
+      </div>
+    </div>
+  </footer>
+
   <script>
     (function () {
-      var fullscreenBtn = document.getElementById("fullscreenBtn");
-      var gameContainer = document.getElementById("gameContainer");
-      var fallbackUrl = "https://kano-run.ai.studio";
-
-      fullscreenBtn.addEventListener("click", function () {
-        if (gameContainer.requestFullscreen) {
-          gameContainer.requestFullscreen().catch(function () {
-            window.open(fallbackUrl, "_blank", "noopener,noreferrer");
-          });
-        } else if (gameContainer.webkitRequestFullscreen) {
-          gameContainer.webkitRequestFullscreen();
-        } else if (gameContainer.msRequestFullscreen) {
-          gameContainer.msRequestFullscreen();
-        } else {
-          window.open(fallbackUrl, "_blank", "noopener,noreferrer");
-        }
-      });
-
       var deferredPrompt;
-      var installBtn = document.getElementById("installPwaBtn");
-      window.addEventListener("beforeinstallprompt", function (e) {
+      var installBtn = document.getElementById('installBtn');
+      window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
         deferredPrompt = e;
-        if (installBtn) installBtn.style.display = "inline-flex";
+        if (installBtn) installBtn.hidden = false;
       });
       if (installBtn) {
-        installBtn.addEventListener("click", function () {
+        installBtn.addEventListener('click', function () {
           if (!deferredPrompt) return;
           deferredPrompt.prompt();
           deferredPrompt.userChoice.then(function () {
             deferredPrompt = null;
-            installBtn.style.display = "none";
+            installBtn.hidden = true;
           });
         });
       }
-
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js").catch(function () {});
+      var fs = document.getElementById('fullscreenBtn');
+      var box = document.getElementById('gameContainer');
+      if (fs && box) {
+        fs.addEventListener('click', function () {
+          if (box.requestFullscreen) box.requestFullscreen().catch(function () {
+            window.open('https://kano-run.ai.studio', '_blank', 'noopener');
+          });
+          else window.open('https://kano-run.ai.studio', '_blank', 'noopener');
+        });
+      }
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
         });
       }
     })();
