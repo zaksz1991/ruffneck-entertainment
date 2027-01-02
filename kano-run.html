@@ -44,70 +44,70 @@
     :root{--keke-amber:#F59E0B;--keke-amber-hover:#FBBF24;--sandstone:#C98A54;--dusk-ink:#1E2430;--dusk-surface:#272E3D;--dusk-border:rgba(201,138,84,.3);--text-main:#F8FAFC;--text-muted:#E2E8F0;--radius:16px}
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-    body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--dusk-ink);color:var(--text-main);line-height:1.65;overflow-x:hidden;font-size:18px}
+    body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--dusk-ink);color:var(--text-main);line-height:1.55;overflow-x:hidden;font-size:15px}
     h1,h2,h3,.brand{font-family:Montserrat,sans-serif;letter-spacing:-.02em;color:#fff}
     a{color:inherit;text-decoration:none}
     .container{width:min(1140px,92%);margin:0 auto}
     header{position:sticky;top:0;z-index:50;background:rgba(30,36,48,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--dusk-border)}
     .nav{display:flex;align-items:center;justify-content:space-between;padding:.95rem 0;gap:.75rem;flex-wrap:wrap}
-    .brand{font-weight:900;font-size:1.35rem;color:var(--keke-amber);display:flex;align-items:center;gap:.5rem}
+    .brand{font-weight:900;font-size:1.1rem;color:var(--keke-amber);display:flex;align-items:center;gap:.45rem}
     .brand-dot{width:12px;height:12px;border-radius:50%;background:var(--keke-amber);box-shadow:0 0 12px var(--keke-amber)}
-    .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;font-size:1rem;font-weight:600;color:var(--text-muted)}
+    .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;font-size:.88rem;font-weight:600;color:var(--text-muted)}
     .nav-links a:hover{color:var(--keke-amber)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.6rem;min-height:52px;border-radius:12px;font-family:Montserrat,sans-serif;font-weight:800;font-size:1.05rem;cursor:pointer;border:none;transition:transform .15s,background .15s}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.7rem 1.2rem;min-height:44px;border-radius:10px;font-family:Montserrat,sans-serif;font-weight:800;font-size:.9rem;cursor:pointer;border:none;transition:transform .15s,background .15s}
     .btn-primary{background:var(--keke-amber);color:var(--dusk-ink);box-shadow:0 8px 26px rgba(245,158,11,.35)}
     .btn-primary:hover{background:var(--keke-amber-hover);transform:translateY(-2px)}
     .btn-secondary{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid var(--sandstone)}
     .btn-wa{background:#25D366;color:#052e16}
     .hero{padding:3.5rem 0 3rem;background:radial-gradient(circle at 82% 22%,rgba(245,158,11,.18),transparent 44%),radial-gradient(circle at 12% 85%,rgba(158,91,59,.22),transparent 42%)}
     .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2.5rem;align-items:center}
-    .badge{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem 1rem;border-radius:999px;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.45);color:var(--keke-amber);font-size:.9rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.15rem}
-    .hero h1{font-size:clamp(2.15rem,6vw,3.6rem);font-weight:900;line-height:1.08;margin-bottom:1.1rem}
+    .badge{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .75rem;border-radius:999px;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.45);color:var(--keke-amber);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.9rem}
+    .hero h1{font-size:clamp(1.6rem,4.5vw,2.35rem);font-weight:900;line-height:1.12;margin-bottom:.85rem}
     .hero h1 span{color:var(--keke-amber)}
-    .hero p{font-size:1.15rem;color:var(--text-muted);max-width:52ch;margin-bottom:1.75rem;line-height:1.6}
+    .hero p{font-size:.95rem;color:var(--text-muted);max-width:52ch;margin-bottom:1.25rem;line-height:1.55}
     .cta-group{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:1.4rem}
-    .trust-row{display:flex;flex-wrap:wrap;gap:1rem;font-size:.95rem;color:var(--sandstone);font-weight:600}
+    .trust-row{display:flex;flex-wrap:wrap;gap:.85rem;font-size:.8rem;color:var(--sandstone);font-weight:600}
     .play-frame{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:16px;overflow:hidden;border:2px solid var(--dusk-border);box-shadow:0 24px 50px rgba(0,0,0,.45)}
     @media (max-width:640px){.play-frame{padding-top:115%}}
     .play-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;background:var(--dusk-surface);border:1px solid var(--dusk-border);border-radius:var(--radius);padding:1.35rem 1.25rem;margin-top:2.25rem;text-align:center}
-    .stat strong{display:block;font-family:Montserrat,sans-serif;font-size:1.35rem;color:var(--keke-amber)}
-    .stat span{font-size:.9rem;color:var(--text-muted);font-weight:600}
+    .stat strong{display:block;font-family:Montserrat,sans-serif;font-size:1.1rem;color:var(--keke-amber)}
+    .stat span{font-size:.75rem;color:var(--text-muted);font-weight:600}
     section{padding:3.75rem 0}
     .section-header{text-align:center;max-width:640px;margin:0 auto 2.5rem}
-    .section-header h2{font-size:clamp(1.75rem,4vw,2.35rem);margin-bottom:.7rem;color:#fff}
-    .section-header p{color:var(--text-muted);font-size:1.08rem}
+    .section-header h2{font-size:clamp(1.3rem,3vw,1.65rem);margin-bottom:.5rem;color:#fff}
+    .section-header p{color:var(--text-muted);font-size:.9rem}
     .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
     .reveal.visible{opacity:1;transform:translateY(0)}
     .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
     .card{background:var(--dusk-surface);border:1px solid var(--dusk-border);border-radius:var(--radius);padding:1.75rem;transition:transform .2s,border-color .2s}
     .card:hover{transform:translateY(-4px);border-color:var(--keke-amber)}
     .card-icon{width:52px;height:52px;border-radius:12px;background:rgba(245,158,11,.16);color:var(--keke-amber);display:grid;place-items:center;font-size:1.5rem;margin-bottom:1.1rem}
-    .card h3{font-size:1.25rem;margin-bottom:.55rem;color:#fff}
-    .card p{color:var(--text-muted);font-size:1.02rem}
+    .card h3{font-size:0.9rem;margin-bottom:.4rem;color:#fff}
+    .card p{color:var(--text-muted);font-size:.88rem}
     .strip{background:linear-gradient(135deg,#272E3D,#1E2430);border:1px solid var(--dusk-border);border-radius:20px;padding:2.25rem;display:grid;grid-template-columns:1.2fr .8fr;gap:1.75rem;align-items:center}
-    .strip h2{font-size:1.55rem;color:#fff}
+    .strip h2{font-size:1.2rem;color:#fff}
     .steps{list-style:none;display:grid;gap:1rem;margin-top:1.25rem}
-    .steps li{display:flex;gap:.85rem;align-items:flex-start;color:var(--text-muted);font-size:1.05rem}
+    .steps li{display:flex;gap:.75rem;align-items:flex-start;color:var(--text-muted);font-size:.9rem}
     .step-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--keke-amber);color:var(--dusk-ink);font-weight:900;font-family:Montserrat,sans-serif;font-size:.9rem;display:grid;place-items:center}
     .faq-grid{max-width:780px;margin:0 auto;display:grid;gap:.9rem}
     details{background:var(--dusk-surface);border:1px solid var(--dusk-border);border-radius:12px;padding:1.15rem 1.4rem}
-    summary{font-family:Montserrat,sans-serif;font-weight:800;font-size:1.08rem;cursor:pointer;list-style:none;color:#fff;min-height:44px;display:flex;align-items:center}
-    details p{margin-top:.75rem;color:var(--text-muted);font-size:1.02rem}
+    summary{font-family:Montserrat,sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;list-style:none;color:#fff;min-height:44px;display:flex;align-items:center}
+    details p{margin-top:.6rem;color:var(--text-muted);font-size:.88rem}
     .cta-site{margin-top:2rem;padding:1.5rem;border-radius:16px;background:var(--dusk-surface);border:1px solid var(--dusk-border);display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
-    .cta-site h2{font-size:1.2rem;color:#fff}
-    .cta-site p{color:var(--text-muted);font-size:1rem}
+    .cta-site h2{font-size:0.9rem;color:#fff}
+    .cta-site p{color:var(--text-muted);font-size:.88rem}
     dialog{margin:auto;background:var(--dusk-surface);color:var(--text-main);border:1px solid var(--keke-amber);border-radius:16px;padding:1.25rem;width:min(92vw,480px);box-shadow:0 24px 60px rgba(0,0,0,.65)}
     dialog::backdrop{background:rgba(15,19,26,.82);backdrop-filter:blur(4px)}
     .modal-head{display:flex;justify-content:space-between;align-items:center}
-    .modal-head h3{font-size:1.15rem;color:#fff}
+    .modal-head h3{font-size:0.98rem;color:#fff}
     .close-btn{background:none;border:none;color:var(--text-muted);font-size:1.6rem;cursor:pointer;min-width:44px;min-height:44px}
     .mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom));background:rgba(30,36,48,.96);backdrop-filter:blur(12px);border-top:1px solid var(--dusk-border)}
-    footer{border-top:1px solid var(--dusk-border);padding:2.25rem 0;color:var(--text-muted);font-size:1rem}
+    footer{border-top:1px solid var(--dusk-border);padding:1.75rem 0;color:var(--text-muted);font-size:.85rem}
     .footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
     footer a{color:var(--keke-amber);font-weight:700}
     @media (max-width:860px){
-      body{font-size:17px}
+      body{font-size:14.5px}
       .hero-grid,.features-grid,.strip{grid-template-columns:1fr}
       .stats-bar{grid-template-columns:repeat(2,1fr)}
       .nav-links .hide-sm{display:none}
@@ -196,7 +196,7 @@
       <div class="container strip reveal">
         <div>
           <h2>Play like a native app in seconds</h2>
-          <p style="color:var(--text-muted);margin-top:.5rem;font-size:1.05rem">No heavy downloads. Install from the browser when your phone supports it.</p>
+          <p style="color:var(--text-muted);margin-top:.5rem;font-size:0.9rem">No heavy downloads. Install from the browser when your phone supports it.</p>
           <ul class="steps">
             <li><span class="step-num">1</span><span>Tap <strong style="color:#fff">Play Kano Run Free</strong>.</span></li>
             <li><span class="step-num">2</span><span>Browser menu → <strong style="color:#fff">Add to Home Screen</strong>.</span></li>
@@ -253,7 +253,7 @@
       <h3>Install on iPhone / iPad</h3>
       <button class="close-btn" type="button" onclick="document.getElementById('iosModal').close()" aria-label="Close">×</button>
     </div>
-    <p style="color:var(--text-muted);font-size:1.05rem;margin:.85rem 0 1.2rem">In Safari, tap <strong style="color:#fff">Share</strong>, then <strong style="color:#fff">Add to Home Screen</strong>.</p>
+    <p style="color:var(--text-muted);font-size:0.9rem;margin:.85rem 0 1.2rem">In Safari, tap <strong style="color:#fff">Share</strong>, then <strong style="color:#fff">Add to Home Screen</strong>.</p>
     <button class="btn btn-primary" style="width:100%" type="button" onclick="document.getElementById('iosModal').close()">Got it</button>
   </dialog>
   <script>
